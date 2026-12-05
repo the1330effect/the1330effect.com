@@ -1,39 +1,132 @@
 ---
 import Base from '../layouts/Base.astro';
-import Ripple from '../components/Ripple.astro';
 import EpisodeList from '../components/EpisodeList.astro';
-import { SITE } from '../config';
-import { episodes, releasedCount, TOTAL_KURALS, ctx } from '../lib/site';
+import { SITE, SUBSCRIBE_LINKS, CALENDAR_THEMES } from '../config';
+import { episodes, releasedCount, TOTAL_KURALS, LAUNCH_ISO, ctx } from '../lib/site';
 const latest = episodes.slice(0, 6);
+const launched = ctx.launched;
+const pct = Math.round((1000 * releasedCount) / TOTAL_KURALS) / 10;
+const substack = SUBSCRIBE_LINKS.substack.trim();
+const anatomy = [
+  { n: '01', t: 'The verse', d: 'One couplet in the original Tamil, with its chapter, exactly as Thiruvalluvar wrote it.' },
+  { n: '02', t: 'Plain meaning', d: 'What the verse says, in clear English a twelve-year-old and a CEO both understand.' },
+  { n: '03', t: "Today's situation", d: 'One real situation from work, study, family or community where the idea applies.' },
+  { n: '04', t: 'One principle, one practice', d: 'A transferable principle, and one action you can take today in under fifteen minutes.' },
+  { n: '05', t: 'One takeaway', d: 'A single sentence worth remembering, and carrying into tomorrow.' },
+];
+const promises = [
+  { t: 'Verse first', d: 'We separate what the verse says from how we interpret it, and label interpretation as interpretation.' },
+  { t: 'Claims checked', d: 'Any factual claim is checked against a primary source before it appears. Unverifiable claims are dropped.' },
+  { t: 'No false prophecy', d: 'We never claim an ancient verse predicted a modern discovery.' },
+  { t: 'Human reviewed', d: `Drafting is AI-assisted. Every episode is read and approved by the curator, ${SITE.curator}, before release.` },
+];
 ---
 <Base>
-  <section class="hero">
-    <div>
-      <p class="kicker">{SITE.name}</p>
-      <h1>{SITE.signature}</h1>
+  <section class="home-hero">
+    <div class="home-hero__copy">
+      <p class="kicker">{launched ? `${SITE.daily} · ${releasedCount} of ${TOTAL_KURALS} released` : `Launching ${SITE.launchLabel}`}</p>
+      <h1 class="display">One Day.<br />One Principle.<br />One Practice.</h1>
       <p class="tagline">{SITE.tagline}</p>
-      <p class="lede">{SITE.description}</p>
-      <p class="counter" aria-label={`${releasedCount} of ${TOTAL_KURALS} Kurals released`}>
-        <strong>{releasedCount} / {TOTAL_KURALS}</strong><span>released</span>
-      </p>
-      {releasedCount === 0
-        ? <p>The first Daily Effect is released on <strong>{SITE.launchLabel}</strong>.</p>
-        : <p><a class="btn" href="/today/">Read today's Effect</a></p>}
+      <p class="lede">{SITE.description.replace(/\s*Wisdom, Applied\.$/, "")}</p>
+      {!launched && (
+        <div class="countdown" data-launch={LAUNCH_ISO} aria-label={`First Daily Effect: ${SITE.launchLabel}`}>
+          <div><strong data-u="d">--</strong><span>days</span></div>
+          <div><strong data-u="h">--</strong><span>hours</span></div>
+          <div><strong data-u="m">--</strong><span>minutes</span></div>
+        </div>
+      )}
+      <div class="cta-row">
+        {launched
+          ? <a class="btn" href="/today/">Read today's Effect</a>
+          : (substack ? <a class="btn" href={substack} rel="noopener">Subscribe free on Substack</a> : <a class="btn" href="/subscribe/">How to subscribe</a>)}
+        <a class="btn btn--ghost" href="#how">How it works</a>
+      </div>
     </div>
-    <Ripple animated />
+    <div class="home-hero__art" aria-hidden="true">
+      <div class="halo"></div>
+      <img src="/brand/mark-480.png" alt="" width="480" height="480" />
+    </div>
   </section>
 
-  <h2>Latest from {SITE.library}</h2>
-  <EpisodeList episodes={latest} />
-  {releasedCount > latest.length && <p><a href="/archive/">See the full archive</a></p>}
+  <section class="journey" aria-labelledby="journey-h">
+    <h2 id="journey-h" class="sr-only">The journey</h2>
+    <ul class="stats">
+      <li><strong>1,330</strong><span>couplets, one a day</span></li>
+      <li><strong>133</strong><span>chapters</span></li>
+      <li><strong>3</strong><span>books: virtue, wealth, love</span></li>
+      <li><strong>3.6</strong><span>years, to August 2030</span></li>
+    </ul>
+    <div class="journey-bar">
+      <div class="journey-bar__label"><span>{releasedCount} of {TOTAL_KURALS} released</span><span>{pct}%</span></div>
+      <div class="journey-bar__track" role="progressbar" aria-valuemin="0" aria-valuemax={TOTAL_KURALS} aria-valuenow={releasedCount} aria-label="Couplets released">
+        <i style={`width:${Math.max(pct, 0)}%`}></i>
+      </div>
+      {!launched && <p class="muted">The counter shows episodes actually released, not days elapsed.</p>}
+    </div>
+  </section>
 
-  <h2>How it works</h2>
-  <div class="prose">
-    <p>
-      Every day, one couplet from the Thirukkural by Thiruvalluvar. Its plain meaning, then one principle, one practice
-      and one takeaway for life and work today. Every Sunday, {SITE.weekly} collects the week.
-    </p>
-    <p><a href="/about/">About the project</a> · <a href="/methodology/">How each episode is made</a> · <a href="/subscribe/">Subscribe</a></p>
-  </div>
-  {!ctx.launched && <p class="muted">Counter shows episodes actually released, not days elapsed.</p>}
+  {latest.length > 0 && (
+    <section>
+      <div class="section-head"><h2>Latest from {SITE.library}</h2>{releasedCount > latest.length && <a href="/archive/">Full archive →</a>}</div>
+      <EpisodeList episodes={latest} />
+    </section>
+  )}
+
+  <section id="how" class="anatomy">
+    <div class="section-head"><h2>What every Daily Effect gives you</h2></div>
+    <ol class="steps">
+      {anatomy.map((a) => (
+        <li><span class="step-n">{a.n}</span><h3>{a.t}</h3><p>{a.d}</p></li>
+      ))}
+    </ol>
+    <p class="muted">Released every morning at 07:00 IST on this site, with a poster for sharing. Every Sunday, {SITE.weekly} connects the week's seven ideas.</p>
+  </section>
+
+  <section class="week">
+    <div class="section-head"><h2>A rhythm for the week</h2></div>
+    <p class="prose">Each weekday has a lens. The verse comes first; the lens only shapes where we look for today's situation.</p>
+    <ul class="week-grid">
+      {CALENDAR_THEMES.map((c) => (
+        <li data-day={c.day}><span class="wk-day">{c.day}</span><span class="wk-theme">{c.theme}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="promises">
+    <div class="section-head"><h2>How we keep it honest</h2><a href="/methodology/">Methodology →</a></div>
+    <ul class="promise-grid">
+      {promises.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="subscribe-band">
+    <div>
+      <p class="kicker kicker--light">Free · no ads · unsubscribe anytime</p>
+      <h2>Start the 1,330-day journey</h2>
+      <p>{launched ? 'Get each Daily Effect and the Sunday Weekly Effect.' : `The first Daily Effect arrives ${SITE.launchLabel}. Subscribe now and it reaches you on day one.`}</p>
+    </div>
+    <div class="cta-row">
+      {substack && <a class="btn btn--light" href={substack} rel="noopener">Subscribe on Substack</a>}
+      <a class="btn btn--outline-light" href="/subscribe/">All channels</a>
+      <a class="btn btn--outline-light" href="/rss.xml">RSS</a>
+    </div>
+  </section>
 </Base>
+
+<script is:inline>
+  (function () {
+    var el = document.querySelector('.countdown');
+    if (!el) return;
+    var t = Date.parse(el.dataset.launch);
+    if (isNaN(t)) return;
+    function tick() {
+      var s = Math.max(0, Math.floor((t - Date.now()) / 1000));
+      var v = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60) };
+      for (var k in v) { var n = el.querySelector('[data-u="' + k + '"]'); if (n) n.textContent = String(v[k]).padStart(2, '0'); }
+    }
+    tick(); setInterval(tick, 30000);
+    var today = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Kolkata' });
+    var li = document.querySelector('.week-grid [data-day="' + today + '"]');
+    if (li) li.classList.add('is-today');
+  })();
+</script>

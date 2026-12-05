@@ -1,57 +1,82 @@
 ---
 import type { Episode } from '../lib/site';
-import { chapterUrl, formatDate, pad, posterUrl, themeUrl } from '../lib/site';
+import { chapterUrl, episodeUrl, episodes, formatDate, pad, posterUrl, themeUrl } from '../lib/site';
 import { SITE } from '../config';
 interface Props { episode: Episode }
 const { episode: e } = Astro.props;
 const poster = posterUrl(e);
+const sorted = [...episodes].sort((a, b) => a.episode_id - b.episode_id);
+const i = sorted.findIndex((x) => x.episode_id === e.episode_id);
+const prev = i > 0 ? sorted[i - 1] : undefined;
+const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined;
 ---
 <article data-pagefind-body data-episode-id={e.episode_id} data-release-date={e.release_date}>
-  <p class="kicker">{SITE.daily}</p>
-  <h1>{e.headline}</h1>
-  <ul class="meta">
-    <li>Episode <strong>{pad(e.episode_id)}</strong></li>
-    <li>Kural <strong>{e.kural_id}</strong> of 1330</li>
-    <li><time datetime={e.release_date}>{formatDate(e.release_date)}</time></li>
-    <li>Theme: <a href={themeUrl(e.theme)}>{e.theme}</a></li>
-  </ul>
+  <header class="ep-head">
+    <p class="kicker">{SITE.daily} · Episode {pad(e.episode_id)} of 1330</p>
+    <h1>{e.headline}</h1>
+  </header>
 
-  <figure class="verse">
-    <blockquote lang="ta">
-      <p>{e.tamil_lines[0]}</p>
-      <p>{e.tamil_lines[1]}</p>
-    </blockquote>
-    <figcaption>
-      <footer>
-        Thiruvalluvar, Thirukkural {e.kural_id} · Chapter <a href={chapterUrl(e.chapter_id)}>{e.chapter_id}: {e.chapter_en}</a>
-        (<span lang="ta">{e.chapter_ta}</span>)
-      </footer>
-    </figcaption>
-  </figure>
+  <div class="ep-layout">
+    <div>
+      <figure class="verse-panel">
+        <blockquote lang="ta">
+          <p>{e.tamil_lines[0]}</p>
+          <p>{e.tamil_lines[1]}</p>
+        </blockquote>
+        <figcaption>
+          Thiruvalluvar, Thirukkural {e.kural_id} · Chapter <a href={chapterUrl(e.chapter_id)}>{e.chapter_id}: {e.chapter_en}</a>
+          (<span lang="ta">{e.chapter_ta}</span>)
+        </figcaption>
+      </figure>
 
-  <section class="prose">
-    <h2>Plain meaning</h2>
-    <p>{e.plain_meaning}</p>
-    <h2>Today's context <span class="muted">(editorial interpretation)</span></h2>
-    <p>{e.contemporary_context}</p>
-  </section>
+      <section class="prose">
+        <h2>Plain meaning</h2>
+        <p>{e.plain_meaning}</p>
+        <h2>Today's situation <span class="muted">(editorial interpretation)</span></h2>
+        <p>{e.contemporary_context}</p>
+      </section>
 
-  <div class="triad">
-    <section><h2>One principle</h2><p>{e.one_principle}</p></section>
-    <section><h2>One practice</h2><p>{e.one_practice}</p></section>
+      <div class="ep-cards">
+        <section class="ep-card"><h2>One principle</h2><p>{e.one_principle}</p></section>
+        <section class="ep-card ep-card--practice"><h2>One practice, today</h2><p>{e.one_practice}</p></section>
+      </div>
+
+      <section class="prose">
+        <h2 class="sr-only">One takeaway</h2>
+        <blockquote class="takeaway-quote"><p>{e.one_takeaway}</p></blockquote>
+      </section>
+
+      <p class="muted prose">{e.attribution}</p>
+    </div>
+
+    <aside class="ep-aside" aria-label="Episode details">
+      {poster && (
+        <figure class="poster">
+          <img src={poster} alt={e.alt_text} width="1080" height="1350" loading="lazy" decoding="async" />
+        </figure>
+      )}
+      <ul class="meta">
+        <li><time datetime={e.release_date}>{formatDate(e.release_date)}</time></li>
+        <li>Kural <strong>{e.kural_id}</strong> of 1330</li>
+        <li>Theme: <a href={themeUrl(e.theme)}>{e.theme}</a></li>
+      </ul>
+      <button class="copy-link" type="button" data-url={episodeUrl(e)}>Copy link</button>
+    </aside>
   </div>
 
-  <section class="prose">
-    <h2>One takeaway</h2>
-    <p class="takeaway">{e.one_takeaway}</p>
-  </section>
-
-  {poster && (
-    <figure class="poster">
-      <img src={poster} alt={e.alt_text} width="1080" height="1350" loading="lazy" decoding="async" />
-    </figure>
-  )}
-
-  <p class="muted prose">{e.attribution}</p>
+  <nav class="ep-nav" aria-label="More episodes">
+    {prev && <a class="prev" href={episodeUrl(prev)}><span>← Previous</span><b>{prev.headline}</b></a>}
+    {next && <a class="next" href={episodeUrl(next)}><span>Next →</span><b>{next.headline}</b></a>}
+  </nav>
   <p class="signature">{SITE.signature}</p>
 </article>
+
+<script is:inline>
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var u = new URL(b.dataset.url, location.origin).href;
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(
+        function () { b.textContent = 'Link copied'; }, function () { prompt('Copy this link', u); });
+    });
+  });
+</script>

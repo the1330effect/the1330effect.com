@@ -3,7 +3,6 @@ import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-tamil';
 import '../styles/global.css';
-import Ripple from '../components/Ripple.astro';
 import { SITE } from '../config';
 import { env } from '../lib/site';
 
@@ -23,16 +22,16 @@ if (!pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(pathname)) pathname += '/';
 // Canonical always points at production (SITE_URL), including on the mirror and staging.
 const canonical = new URL(pathname, env.siteUrl + '/').href;
 const noindex = env.mirror || env.staging;
-const ogImageUrl = ogImage ? new URL(ogImage, env.siteUrl + '/').href : undefined;
+const ogImageUrl = new URL(ogImage ?? '/brand/og-default.jpg', env.siteUrl + '/').href;
+const ogAlt = ogImage ? ogImageAlt : `${SITE.name} logo: an open book under a rising sun, with ripples spreading outward. ${SITE.tagline}`;
 
 const nav = [
   { href: '/today/', label: 'Today' },
   { href: '/archive/', label: 'Archive' },
   { href: '/kural/', label: 'Kural index' },
   { href: '/weekly/', label: 'Weekly' },
-  { href: '/search/', label: 'Search' },
   { href: '/about/', label: 'About' },
-  { href: '/subscribe/', label: 'Subscribe' },
+  { href: '/search/', label: 'Search' },
 ];
 const footerNav = [
   { href: '/methodology/', label: 'Methodology' },
@@ -54,6 +53,8 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#F2ECE0" />
@@ -64,10 +65,10 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ta_IN" />
-    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
-    {ogImageUrl && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta property="og:image" content={ogImageUrl} />
+    {ogAlt && <meta property="og:image:alt" content={ogAlt} />}
     {publishedDate && <meta property="article:published_time" content={`${publishedDate}T07:00:00+05:30`} />}
-    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
@@ -82,11 +83,19 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
     )}
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/"><Ripple />{SITE.name}</a>
+        <a class="brand" href="/" aria-label={`${SITE.name}, home`}>
+          <img src="/brand/mark-96.png" alt="" width="40" height="40" />
+          <span>{SITE.name}</span>
+        </a>
         <nav class="nav" aria-label="Main">
-          <ul>
-            {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
-          </ul>
+          <ul class="nav-links">{nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+          <details class="menu">
+            <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span>Menu</summary>
+            <ul>
+              {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+            </ul>
+          </details>
+          <a class="btn btn--small" href="/subscribe/" aria-current={isCurrent('/subscribe/') ? 'page' : undefined}>Subscribe</a>
         </nav>
       </div>
     </header>
@@ -96,21 +105,24 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
     <footer class="site-footer">
       <div class="wrap grid">
         <div>
+          <a class="footer-brand" href="/"><img src="/brand/mark-96.png" alt="" width="44" height="44" /><span>{SITE.name}</span></a>
           <p class="signature">{SITE.signature}</p>
-          <p>
+          <p class="fine">
             Verses by Thiruvalluvar (Thirukkural). Curated by {SITE.curator}. Editorial interpretation on this site is
             prepared with AI assistance and reviewed by the curator; it is not presented as the curator's sole authorship.
-            {SITE.name} claims no ownership of the original verses.
+            {SITE.name} claims no ownership of the original verses. Content license: {SITE.contentLicense}.
           </p>
-          <p>Content license: {SITE.contentLicense}.</p>
         </div>
         <nav aria-label="Footer">
-          <ul>
-            {footerNav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-          </ul>
-          <p>{SITE.tagline}</p>
+          <p class="foot-h">Read</p>
+          <ul>{nav.slice(0, 4).map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </nav>
+        <nav aria-label="Project">
+          <p class="foot-h">Project</p>
+          <ul>{footerNav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
         </nav>
       </div>
+      <div class="wrap foot-base"><span>{SITE.tagline}</span><span>{SITE.subtitle}</span></div>
     </footer>
   </body>
 </html>
