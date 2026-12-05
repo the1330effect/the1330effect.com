@@ -7,8 +7,8 @@
   --terracotta-text: #984A32; /* small accent text */
   --indigo: #344B5C;
   --gold: #AD955D;            /* decorative only on ivory; text only on charcoal */
-  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Nunito Variable', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --sans: 'Nunito Variable', 'Nunito', 'Segoe UI', system-ui, sans-serif;
   --tamil: 'Noto Sans Tamil Variable', 'Noto Sans Tamil', 'Tamil Sangam MN', 'Latha', sans-serif;
   --measure: 42rem;
   --space: clamp(1rem, 3vw, 2rem);
@@ -31,7 +31,7 @@ a { color: var(--indigo); text-underline-offset: 0.18em; text-decoration-thickne
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 
-h1, h2, h3 { font-family: var(--serif); line-height: 1.2; font-weight: 600; color: var(--charcoal); }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; font-weight: 750; color: var(--charcoal); }
 h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0.2em 0 0.4em; }
 h2 { font-size: clamp(1.4rem, 4vw, 1.75rem); margin: 1.8em 0 0.5em; color: var(--indigo); }
 h3 { font-size: 1.2rem; margin: 1.4em 0 0.4em; }
@@ -246,3 +246,5 @@ th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--ivory
 .card h3 a::after { content: ''; position: absolute; inset: 0; }
 .card .take { color: #3b3e36; }
 @media (min-width: 60rem) { .week-grid { grid-template-columns: repeat(7, 1fr); } }
+.display { font-weight: 850; letter-spacing: -0.025em; }
+body { font-feature-settings: 'kern', 'liga'; }
