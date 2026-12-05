@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import EpisodeArticle from '../../components/EpisodeArticle.astro';
+import { episodes, pad, posterUrl, type Episode } from '../../lib/site';
+export function getStaticPaths() {
+  return episodes.map((e) => ({ params: { id: pad(e.episode_id) }, props: { episode: e } }));
+}
+const { episode } = Astro.props as { episode: Episode };
+---
+<Base title={episode.headline} description={episode.one_takeaway} ogType="article"
+      ogImage={posterUrl(episode)} ogImageAlt={episode.alt_text} publishedDate={episode.release_date}>
+  <EpisodeArticle episode={episode} />
+</Base>

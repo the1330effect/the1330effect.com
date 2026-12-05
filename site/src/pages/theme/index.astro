@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CALENDAR_THEMES } from '../../config';
+import { episodes, themeUrl } from '../../lib/site';
+const extra = [...new Set(episodes.map((e) => e.theme))].filter((t) => !CALENDAR_THEMES.some((c) => c.theme === t));
+const count = (t: string) => episodes.filter((e) => e.theme === t).length;
+---
+<Base title="Themes" description="Browse released episodes by weekday theme.">
+  <h1>Themes</h1>
+  <p>Each weekday has a theme. Fit is editorial and soft: a verse is never forced into a theme it does not serve.</p>
+  <table>
+    <thead><tr><th scope="col">Day</th><th scope="col">Theme</th><th scope="col">Released</th></tr></thead>
+    <tbody>
+      {CALENDAR_THEMES.map((c) => (
+        <tr><td>{c.day}</td><td><a href={themeUrl(c.theme)}>{c.theme}</a></td><td>{count(c.theme)}</td></tr>
+      ))}
+      {extra.map((t) => <tr><td>Exception</td><td><a href={themeUrl(t)}>{t}</a></td><td>{count(t)}</td></tr>)}
+    </tbody>
+  </table>
+</Base>

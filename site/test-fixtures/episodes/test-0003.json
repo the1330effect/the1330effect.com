@@ -1,0 +1,18 @@
+{
+  "episode_id": 3,
+  "kural_id": 11,
+  "release_date": "2026-11-30",
+  "theme": "Management",
+  "headline": "TEST episode three: placeholder headline about clear roles",
+  "tamil_lines": ["[TEST] பரிசோதனை வரி ஐந்து — இது குறள் அல்ல", "[TEST] பரிசோதனை வரி ஆறு — மாதிரி மட்டும்"],
+  "chapter_id": 2,
+  "chapter_en": "TEST Chapter Beta",
+  "chapter_ta": "சோதனை அதிகாரம் ஆ",
+  "plain_meaning": "TEST placeholder plain meaning for episode three. Not a translation of any verse.",
+  "contemporary_context": "TEST placeholder context for episode three.",
+  "one_principle": "TEST principle three: name who owns each outcome.",
+  "one_practice": "TEST practice three: list one owner per open task on your team.",
+  "one_takeaway": "TEST takeaway three: clarity is kindness.",
+  "alt_text": "TEST poster placeholder.",
+  "attribution": "TEST fixture. Placeholder only; not Thirukkural text."
+}

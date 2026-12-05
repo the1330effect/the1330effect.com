@@ -1,0 +1,19 @@
+---
+import Page from '../components/Page.astro';
+import { SITE, SUBSCRIBE_LINKS, SUBSCRIBE_LABELS } from '../config';
+const channels = (Object.keys(SUBSCRIBE_LINKS) as (keyof typeof SUBSCRIBE_LINKS)[])
+  .filter((k) => SUBSCRIBE_LINKS[k].trim() !== '')
+  .map((k) => ({ href: SUBSCRIBE_LINKS[k], ...SUBSCRIBE_LABELS[k] }));
+---
+<Page title="Subscribe" description={`Get ${SITE.daily} and ${SITE.weekly}.`}>
+  <p>Free, no payments, no spam. Choose the channel that suits you.</p>
+  {channels.length > 0 ? (
+    <ul>
+      {channels.map((c) => <li><a href={c.href} rel="noopener">{c.label}</a>: {c.note}</li>)}
+    </ul>
+  ) : (
+    <p class="empty">Subscription channels will be announced closer to launch ({SITE.launchLabel}).</p>
+  )}
+  <h2>RSS</h2>
+  <p>Every released episode and weekly edition: <a href="/rss.xml">/rss.xml</a>.</p>
+</Page>

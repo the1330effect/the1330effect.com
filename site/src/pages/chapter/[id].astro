@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import EpisodeList from '../../components/EpisodeList.astro';
+import { episodes, type Episode } from '../../lib/site';
+export function getStaticPaths() {
+  const ids = [...new Set(episodes.map((e) => e.chapter_id))];
+  return ids.map((id) => {
+    const list = episodes.filter((e) => e.chapter_id === id);
+    return { params: { id: String(id) }, props: { id, list } };
+  });
+}
+const { id, list } = Astro.props as { id: number; list: Episode[] };
+const first = list[0];
+---
+<Base title={`Chapter ${id}: ${first.chapter_en}`} description={`Released episodes from Thirukkural chapter ${id}.`}>
+  <p class="kicker">Chapter {id} of 133</p>
+  <h1>{first.chapter_en} <span lang="ta">{first.chapter_ta}</span></h1>
+  <EpisodeList episodes={list} />
+  <p><a href="/chapter/">All chapters</a></p>
+</Base>

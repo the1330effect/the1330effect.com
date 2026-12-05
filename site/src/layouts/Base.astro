@@ -1,0 +1,116 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-sans-tamil';
+import '../styles/global.css';
+import Ripple from '../components/Ripple.astro';
+import { SITE } from '../config';
+import { env } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  publishedDate?: string;
+}
+const { title, description = SITE.description, ogType = 'website', ogImage, ogImageAlt, publishedDate } = Astro.props;
+
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.tagline}`;
+let pathname = Astro.url.pathname;
+if (!pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(pathname)) pathname += '/';
+// Canonical always points at production (SITE_URL), including on the mirror and staging.
+const canonical = new URL(pathname, env.siteUrl + '/').href;
+const noindex = env.mirror || env.staging;
+const ogImageUrl = ogImage ? new URL(ogImage, env.siteUrl + '/').href : undefined;
+
+const nav = [
+  { href: '/today/', label: 'Today' },
+  { href: '/archive/', label: 'Archive' },
+  { href: '/kural/', label: 'Kural index' },
+  { href: '/weekly/', label: 'Weekly' },
+  { href: '/search/', label: 'Search' },
+  { href: '/about/', label: 'About' },
+  { href: '/subscribe/', label: 'Subscribe' },
+];
+const footerNav = [
+  { href: '/methodology/', label: 'Methodology' },
+  { href: '/sources/', label: 'Sources' },
+  { href: '/corrections/', label: 'Corrections' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/rss.xml', label: 'RSS' },
+];
+const isCurrent = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#F2ECE0" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title ?? `${SITE.name}: ${SITE.tagline}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ta_IN" />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    {publishedDate && <meta property="article:published_time" content={`${publishedDate}T07:00:00+05:30`} />}
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {env.staging && (
+      <p class="banner banner--staging" role="note" data-pagefind-ignore>STAGING — TEST CONTENT</p>
+    )}
+    {env.mirror && (
+      <p class="banner banner--mirror" role="note" data-pagefind-ignore>
+        Continuity mirror — canonical site is <a href={canonical}>{SITE.productionHost}</a>
+      </p>
+    )}
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/"><Ripple />{SITE.name}</a>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap grid">
+        <div>
+          <p class="signature">{SITE.signature}</p>
+          <p>
+            Verses by Thiruvalluvar (Thirukkural). Curated by {SITE.curator}. Editorial interpretation on this site is
+            prepared with AI assistance and reviewed by the curator; it is not presented as the curator's sole authorship.
+            {SITE.name} claims no ownership of the original verses.
+          </p>
+          <p>Content license: {SITE.contentLicense}.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            {footerNav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+          <p>{SITE.tagline}</p>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

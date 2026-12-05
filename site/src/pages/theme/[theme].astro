@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import EpisodeList from '../../components/EpisodeList.astro';
+import { CALENDAR_THEMES } from '../../config';
+import { episodes, slugify, type Episode } from '../../lib/site';
+export function getStaticPaths() {
+  const themes = new Set<string>([...CALENDAR_THEMES.map((c) => c.theme), ...episodes.map((e) => e.theme)]);
+  return [...themes].map((theme) => ({
+    params: { theme: slugify(theme) },
+    props: { theme, list: episodes.filter((e) => e.theme === theme) },
+  }));
+}
+const { theme, list } = Astro.props as { theme: string; list: Episode[] };
+const day = CALENDAR_THEMES.find((c) => c.theme === theme)?.day;
+---
+<Base title={`Theme: ${theme}`} description={`Released Daily Effect episodes on ${theme}.`}>
+  <p class="kicker">Theme{day ? ` · ${day}` : ''}</p>
+  <h1>{theme}</h1>
+  <EpisodeList episodes={list} emptyText="No episodes released in this theme yet." />
+  <p><a href="/theme/">All themes</a></p>
+</Base>

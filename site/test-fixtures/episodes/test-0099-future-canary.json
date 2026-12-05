@@ -1,0 +1,19 @@
+{
+  "episode_id": 99,
+  "kural_id": 99,
+  "release_date": "2099-12-31",
+  "theme": "Scientific Thinking",
+  "headline": "TEST FUTURE-LEAK-CANARY headline that must never be built",
+  "tamil_lines": ["[TEST] எதிர்கால சோதனை வரி — இது குறள் அல்ல", "[TEST] எதிர்கால மாதிரி வரி — வெளியிடக்கூடாது"],
+  "chapter_id": 10,
+  "chapter_en": "TEST Chapter Canary",
+  "chapter_ta": "சோதனை அதிகாரம் க",
+  "plain_meaning": "TEST FUTURE-LEAK-CANARY plain meaning that must never be built.",
+  "contemporary_context": "TEST FUTURE-LEAK-CANARY context that must never be built.",
+  "one_principle": "TEST FUTURE-LEAK-CANARY principle text.",
+  "one_practice": "TEST FUTURE-LEAK-CANARY practice text.",
+  "one_takeaway": "TEST FUTURE-LEAK-CANARY takeaway text.",
+  "alt_text": "TEST canary poster placeholder.",
+  "poster": "assets/test-poster-0099-canary.png",
+  "attribution": "TEST fixture. Placeholder only; not Thirukkural text."
+}

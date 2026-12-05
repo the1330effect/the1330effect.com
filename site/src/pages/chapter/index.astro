@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { episodes, chapterUrl } from '../../lib/site';
+const chapters = new Map<number, { en: string; ta: string; n: number }>();
+for (const e of episodes) {
+  const c = chapters.get(e.chapter_id) ?? { en: e.chapter_en, ta: e.chapter_ta, n: 0 };
+  c.n++;
+  chapters.set(e.chapter_id, c);
+}
+const list = [...chapters.entries()].sort((a, b) => a[0] - b[0]);
+---
+<Base title="Chapters" description="Browse released episodes by Thirukkural chapter.">
+  <h1>Chapters</h1>
+  <p>The Thirukkural has 133 chapters of ten couplets each. Chapters appear here once at least one of their Kurals is released ({list.length} of 133).</p>
+  {list.length === 0 ? <p class="empty">No chapters yet.</p> : (
+    <ul class="chips">
+      {list.map(([id, c]) => <li><a href={chapterUrl(id)}>{id}. {c.en} <span lang="ta">{c.ta}</span> ({c.n})</a></li>)}
+    </ul>
+  )}
+</Base>

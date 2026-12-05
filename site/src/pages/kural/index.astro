@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
+import { episodes, episodeUrl, chapterUrl, formatDate, pad, TOTAL_KURALS } from '../../lib/site';
+const byKural = [...episodes].sort((a, b) => a.kural_id - b.kural_id);
+---
+<Base title="Kural index" description="Released Kurals in canonical order, 1 to 1330.">
+  <p class="kicker">{SITE.library}</p>
+  <h1>Kural index</h1>
+  <p>Episodes follow a curated order, not the canonical one. This index lists released Kurals by Kural number ({byKural.length} of {TOTAL_KURALS}).</p>
+  {byKural.length === 0 ? (
+    <p class="empty">No Kurals released yet. The first Daily Effect arrives {SITE.launchLabel}.</p>
+  ) : (
+    <table>
+      <caption class="muted" style="text-align:left">Released Kurals by number</caption>
+      <thead><tr><th scope="col">Kural</th><th scope="col">Chapter</th><th scope="col">Episode</th><th scope="col">Released</th></tr></thead>
+      <tbody>
+        {byKural.map((e) => (
+          <tr data-episode-id={e.episode_id} data-release-date={e.release_date}>
+            <td>{e.kural_id}</td>
+            <td><a href={chapterUrl(e.chapter_id)}>{e.chapter_id}. {e.chapter_en}</a> <span lang="ta">{e.chapter_ta}</span></td>
+            <td><a href={episodeUrl(e)}>{pad(e.episode_id)}: {e.headline}</a></td>
+            <td><time datetime={e.release_date}>{formatDate(e.release_date)}</time></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</Base>

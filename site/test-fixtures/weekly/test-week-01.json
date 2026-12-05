@@ -1,0 +1,7 @@
+{
+  "week_no": 1,
+  "release_date": "2026-11-29",
+  "title": "TEST Weekly Effect one: placeholder collection",
+  "body_md": "**TEST** placeholder body for a weekly edition. Not real content.\n\n- Item one links to [the archive](/archive/)\n- A raw <script>alert(1)</script> tag that must be escaped\n- A [bad link](javascript:alert(1)) that must be dropped\n",
+  "episode_ids": [1, 2, 99]
+}

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import EpisodeList from '../components/EpisodeList.astro';
+import { SITE } from '../config';
+import { episodes, releasedCount, TOTAL_KURALS } from '../lib/site';
+---
+<Base title={`Archive: ${SITE.library}`} description="Every released Daily Effect, newest first.">
+  <p class="kicker">{SITE.library}</p>
+  <h1>Archive</h1>
+  <p>{releasedCount} of {TOTAL_KURALS} released. Newest first. Browse by <a href="/theme/">theme</a>, <a href="/chapter/">chapter</a> or the <a href="/kural/">Kural index</a>.</p>
+  <EpisodeList episodes={episodes} />
+</Base>

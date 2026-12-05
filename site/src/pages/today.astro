@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import EpisodeArticle from '../components/EpisodeArticle.astro';
+import { SITE } from '../config';
+import { episodes, posterUrl } from '../lib/site';
+const today = episodes[0];
+---
+{today ? (
+  <Base title={`Today: ${today.headline}`} description={today.one_takeaway} ogType="article"
+        ogImage={posterUrl(today)} ogImageAlt={today.alt_text} publishedDate={today.release_date}>
+    <EpisodeArticle episode={today} />
+  </Base>
+) : (
+  <Base title="Today's Effect">
+    <p class="kicker">{SITE.daily}</p>
+    <h1>Today's Effect</h1>
+    <p class="empty">Nothing has been released yet. The first Daily Effect arrives {SITE.launchLabel}.</p>
+  </Base>
+)}

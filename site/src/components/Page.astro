@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { title: string; description?: string; kicker?: string }
+const { title, description, kicker } = Astro.props;
+---
+<Base title={title} description={description}>
+  <div class="prose" data-pagefind-body>
+    {kicker && <p class="kicker">{kicker}</p>}
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</Base>

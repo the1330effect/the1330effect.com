@@ -1,0 +1,128 @@
+/* The 1330 Effect - brand stylesheet. Colours mirror src/brand.mjs (checked by scripts/check-contrast.mjs). */
+:root {
+  --ivory: #F2ECE0;
+  --ivory-deep: #E8E0CF;
+  --charcoal: #252821;
+  --terracotta: #AC5439;      /* large text (>= 24px) and non-text accents only */
+  --terracotta-text: #984A32; /* small accent text */
+  --indigo: #344B5C;
+  --gold: #AD955D;            /* decorative only on ivory; text only on charcoal */
+  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --tamil: 'Noto Sans Tamil Variable', 'Noto Sans Tamil', 'Tamil Sangam MN', 'Latha', sans-serif;
+  --measure: 42rem;
+  --space: clamp(1rem, 3vw, 2rem);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+:lang(ta), [lang='ta'] { font-family: var(--tamil); line-height: 1.9; }
+
+a { color: var(--indigo); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; font-weight: 600; color: var(--charcoal); }
+h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0.2em 0 0.4em; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.75rem); margin: 1.8em 0 0.5em; color: var(--indigo); }
+h3 { font-size: 1.2rem; margin: 1.4em 0 0.4em; }
+p, ul, ol { margin: 0 0 1em; }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--indigo); color: var(--ivory); padding: 0.5rem 1rem; z-index: 10; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+.wrap { width: 100%; max-width: 64rem; margin: 0 auto; padding: 0 var(--space); }
+.prose { max-width: var(--measure); }
+
+.banner {
+  font-family: var(--sans); font-size: 0.95rem; font-weight: 600; text-align: center;
+  padding: 0.6rem var(--space); margin: 0; letter-spacing: 0.02em;
+}
+.banner--staging { background: var(--terracotta-text); color: var(--ivory); }
+.banner--mirror { background: var(--indigo); color: var(--ivory); }
+.banner a { color: inherit; }
+
+.site-header { border-bottom: 1px solid var(--ivory-deep); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--charcoal); font-weight: 700; font-size: 1.2rem; }
+.brand svg { width: 2rem; height: 2rem; flex: none; }
+.brand .ripple circle:not(.core) { stroke-width: 9; }
+.brand .ripple .core { r: 22; }
+.nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0; margin: 0; font-family: var(--sans); font-size: 0.95rem; }
+.nav a { text-decoration: none; padding: 0.35rem 0; display: inline-block; }
+.nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--terracotta); text-decoration-thickness: 2px; }
+
+main { padding-block: 2rem 4rem; }
+
+.kicker { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta-text); margin: 0; }
+.tagline { font-size: clamp(1.6rem, 5vw, 2.25rem); color: var(--terracotta); font-weight: 600; margin: 0.25rem 0; }
+.signature { font-family: var(--sans); font-weight: 600; letter-spacing: 0.04em; color: var(--indigo); }
+.lede { font-size: 1.25rem; }
+.muted { font-family: var(--sans); font-size: 0.95rem; }
+
+.hero { position: relative; display: grid; gap: 1.5rem; align-items: center; padding-block: 1rem 2rem; }
+@media (min-width: 48rem) { .hero { grid-template-columns: 3fr 2fr; } }
+.hero .ripple { width: min(100%, 22rem); justify-self: center; }
+
+.counter { font-family: var(--sans); display: inline-flex; align-items: baseline; gap: 0.4rem; margin: 0.5rem 0 1rem; }
+.counter strong { font-size: clamp(2.5rem, 9vw, 4rem); color: var(--charcoal); line-height: 1; font-variant-numeric: tabular-nums; }
+.counter span { font-size: 1.1rem; }
+
+.card-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .card-list { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); } }
+.card { background: var(--ivory-deep); border-radius: 0.5rem; padding: 1.1rem 1.25rem; border-left: 4px solid var(--terracotta); }
+.card h3 { margin: 0.3rem 0; font-size: 1.15rem; }
+.card p { margin: 0.3rem 0 0; font-size: 1rem; }
+
+.empty { background: var(--ivory-deep); border-radius: 0.5rem; padding: 1.25rem; max-width: var(--measure); }
+
+.verse { margin: 1.5rem 0; padding: 1.25rem 1.5rem; border-left: 4px solid var(--gold); background: var(--ivory-deep); border-radius: 0 0.5rem 0.5rem 0; }
+.verse blockquote { margin: 0; }
+.verse p { margin: 0; font-size: 1.2rem; }
+.verse footer { margin-top: 0.75rem; font-family: var(--sans); font-size: 0.9rem; }
+
+.meta { font-family: var(--sans); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0; list-style: none; margin: 0 0 1rem; }
+.triad { display: grid; gap: 1rem; margin: 1.5rem 0; }
+@media (min-width: 48rem) { .triad { grid-template-columns: repeat(2, 1fr); } }
+.triad section { border-top: 3px solid var(--indigo); padding-top: 0.75rem; }
+.triad h2 { margin-top: 0; font-size: 1.15rem; }
+.takeaway { font-size: 1.35rem; font-weight: 600; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 1rem 0; }
+.poster img { max-width: 100%; height: auto; border-radius: 0.25rem; }
+
+.btn { display: inline-block; background: var(--indigo); color: var(--ivory); padding: 0.6rem 1.1rem; border-radius: 0.35rem; text-decoration: none; font-family: var(--sans); font-weight: 600; }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips a { display: inline-block; border: 1px solid var(--indigo); border-radius: 999px; padding: 0.25rem 0.8rem; text-decoration: none; font-family: var(--sans); font-size: 0.95rem; }
+
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--ivory-deep); vertical-align: top; }
+
+.site-footer { background: var(--charcoal); color: var(--ivory); padding-block: 2.5rem; font-family: var(--sans); font-size: 0.95rem; }
+.site-footer a { color: var(--ivory); }
+.site-footer .signature { color: var(--gold); }
+.site-footer .grid { display: grid; gap: 1.5rem; }
+@media (min-width: 48rem) { .site-footer .grid { grid-template-columns: 2fr 1fr; } }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+
+/* Ripple motif: pure SVG + CSS. Motion only when the user has not asked for reduced motion. */
+.ripple circle { fill: none; stroke: var(--gold); }
+.ripple .core { fill: var(--terracotta); stroke: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ripple .ring { transform-origin: 50% 50%; animation: ripple 6s ease-out infinite; }
+  .ripple .ring-2 { animation-delay: 2s; }
+  .ripple .ring-3 { animation-delay: 4s; }
+}
+@keyframes ripple { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(1); opacity: 0; } }
+
+@media print {
+  .site-header nav, .site-footer, .banner, .skip-link { display: none; }
+  body { background: #fff; }
+}

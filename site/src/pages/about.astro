@@ -1,0 +1,34 @@
+---
+import Page from '../components/Page.astro';
+import { SITE } from '../config';
+---
+<Page title="About" kicker={SITE.name} description="What The 1330 Effect is, and what it is not.">
+  <p class="tagline">{SITE.tagline}</p>
+  <p>
+    {SITE.name} publishes one profound, accessible and actionable learning a day, each inspired by an authentic couplet
+    (Kural) from the Thirukkural by Thiruvalluvar. There are 1,330 Kurals. Each appears once, in a curated order, from
+    {' '}{SITE.launchLabel} onward.
+  </p>
+  <p class="signature">{SITE.signature}</p>
+  <h2>For whom</h2>
+  <p>Learners of every age, profession and position. Plain US English alongside the original Tamil; no corporate jargon.</p>
+  <h2>The names</h2>
+  <ul>
+    <li><strong>{SITE.daily}</strong>: the daily episode.</li>
+    <li><strong>{SITE.weekly}</strong>: a Sunday collection of the week's seven episodes.</li>
+    <li><strong>{SITE.library}</strong>: the archive of everything released.</li>
+  </ul>
+  <h2>What we promise</h2>
+  <ul>
+    <li>We keep the original verse, its plain meaning and our contemporary interpretation clearly separate.</li>
+    <li>We do not claim that ancient verses predicted modern scientific discoveries.</li>
+    <li>We respect the original context and do not force a verse into a theme it does not serve.</li>
+    <li>No invented quotations or endorsements.</li>
+  </ul>
+  <h2>Who</h2>
+  <p>
+    Curated by {SITE.curator}. Editorial drafting is AI-assisted and every episode is reviewed before release; we
+    disclose that assistance rather than present the work as sole personal authorship. The verses are by Thiruvalluvar;
+    {SITE.name} claims no ownership of them. It is an independent, noncommercial project.
+  </p>
+</Page>

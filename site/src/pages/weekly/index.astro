@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
+import { weeklies, weeklyUrl, formatDate } from '../../lib/site';
+---
+<Base title={SITE.weekly} description="Weekly editions collecting seven consecutive Daily Effect episodes.">
+  <p class="kicker">{SITE.weekly}</p>
+  <h1>Weekly editions</h1>
+  <p>Each Sunday, {SITE.weekly} collects the seven episodes from Friday to Thursday. The first edition is planned for 10 January 2027.</p>
+  {weeklies.length === 0 ? <p class="empty">No weekly editions released yet.</p> : (
+    <ul class="card-list">
+      {weeklies.map((w) => (
+        <li class="card" data-week-no={w.week_no} data-release-date={w.release_date}>
+          <p class="kicker">Week {w.week_no}</p>
+          <h2 style="margin:0.3rem 0;font-size:1.15rem"><a href={weeklyUrl(w)}>{w.title}</a></h2>
+          <p class="muted"><time datetime={w.release_date}>{formatDate(w.release_date)}</time></p>
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>

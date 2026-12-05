@@ -1,0 +1,19 @@
+{
+  "episode_id": 1,
+  "kural_id": 1,
+  "release_date": "2026-11-27",
+  "theme": "Human Equation",
+  "headline": "TEST episode one: placeholder headline about steady starts",
+  "tamil_lines": ["[TEST] சோதனை வரி ஒன்று — இது குறள் அல்ல", "[TEST] சோதனை வரி இரண்டு — மாதிரி உரை மட்டும்"],
+  "chapter_id": 1,
+  "chapter_en": "TEST Chapter Alpha",
+  "chapter_ta": "சோதனை அதிகாரம் அ",
+  "plain_meaning": "TEST placeholder plain meaning for episode one. This is not a translation of any verse.",
+  "contemporary_context": "TEST placeholder context paragraph for episode one, used only to exercise the layout.",
+  "one_principle": "TEST principle one: begin with what you can sustain.",
+  "one_practice": "TEST practice one: write down a single small task and finish it today.",
+  "one_takeaway": "TEST takeaway one: small steady steps compound.",
+  "alt_text": "TEST poster: a plain ivory placeholder rectangle with no text.",
+  "poster": "assets/test-poster-0001.png",
+  "attribution": "TEST fixture. Placeholder only; not Thirukkural text. Curated by R Koushik (test)."
+}

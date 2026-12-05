@@ -1,0 +1,7 @@
+{
+  "week_no": 2,
+  "release_date": "2099-12-27",
+  "title": "TEST FUTURE-LEAK-CANARY weekly that must never be built",
+  "body_md": "TEST FUTURE-LEAK-CANARY weekly body.",
+  "episode_ids": [3, 99]
+}

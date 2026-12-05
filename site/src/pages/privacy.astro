@@ -1,0 +1,18 @@
+---
+import Page from '../components/Page.astro';
+import { SITE } from '../config';
+---
+<Page title="Privacy" description="No trackers, no cookies.">
+  <ul>
+    <li><strong>No trackers.</strong> This site has no analytics, advertising or third-party tracking scripts.</li>
+    <li><strong>No cookies.</strong> This site sets no cookies.</li>
+    <li><strong>No third-party fonts or CDNs.</strong> Fonts are served from this site.</li>
+    <li><strong>Search stays in your browser.</strong> Search runs locally against a static index; queries are not sent to us.</li>
+  </ul>
+  <h2>Hosting</h2>
+  <p>Like any website, the hosting provider may process technical request data (such as IP addresses) to deliver pages and protect against abuse. We do not use that data to profile visitors.</p>
+  <h2>Subscriptions</h2>
+  <p>If you subscribe through a third-party platform (for example a newsletter or messaging channel), that platform's own privacy policy applies. We only look at aggregate counts.</p>
+  <h2>Contact</h2>
+  <p><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+</Page>

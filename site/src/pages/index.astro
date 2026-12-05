@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Ripple from '../components/Ripple.astro';
+import EpisodeList from '../components/EpisodeList.astro';
+import { SITE } from '../config';
+import { episodes, releasedCount, TOTAL_KURALS, ctx } from '../lib/site';
+const latest = episodes.slice(0, 6);
+---
+<Base>
+  <section class="hero">
+    <div>
+      <p class="kicker">{SITE.name}</p>
+      <h1>{SITE.signature}</h1>
+      <p class="tagline">{SITE.tagline}</p>
+      <p class="lede">{SITE.description}</p>
+      <p class="counter" aria-label={`${releasedCount} of ${TOTAL_KURALS} Kurals released`}>
+        <strong>{releasedCount} / {TOTAL_KURALS}</strong><span>released</span>
+      </p>
+      {releasedCount === 0
+        ? <p>The first Daily Effect is released on <strong>{SITE.launchLabel}</strong>.</p>
+        : <p><a class="btn" href="/today/">Read today's Effect</a></p>}
+    </div>
+    <Ripple animated />
+  </section>
+
+  <h2>Latest from {SITE.library}</h2>
+  <EpisodeList episodes={latest} />
+  {releasedCount > latest.length && <p><a href="/archive/">See the full archive</a></p>}
+
+  <h2>How it works</h2>
+  <div class="prose">
+    <p>
+      Every day, one couplet from the Thirukkural by Thiruvalluvar. Its plain meaning, then one principle, one practice
+      and one takeaway for life and work today. Every Sunday, {SITE.weekly} collects the week.
+    </p>
+    <p><a href="/about/">About the project</a> · <a href="/methodology/">How each episode is made</a> · <a href="/subscribe/">Subscribe</a></p>
+  </div>
+  {!ctx.launched && <p class="muted">Counter shows episodes actually released, not days elapsed.</p>}
+</Base>

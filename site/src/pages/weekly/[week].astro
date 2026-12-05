@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import { SITE } from '../../config';
+import { weeklies, episodeById, formatDate, type Weekly, type Episode } from '../../lib/site';
+import { renderMarkdown } from '../../lib/markdown';
+export function getStaticPaths() {
+  return weeklies.map((w) => ({ params: { week: String(w.week_no) }, props: { w } }));
+}
+const { w } = Astro.props as { w: Weekly };
+const html = renderMarkdown(w.body_md);
+const eps = w.episode_ids.map(episodeById).filter((e): e is Episode => Boolean(e));
+---
+<Base title={`${SITE.weekly}, week ${w.week_no}: ${w.title}`} ogType="article" publishedDate={w.release_date}
+      description={`${SITE.weekly}, week ${w.week_no}.`}>
+  <article data-pagefind-body data-week-no={w.week_no} data-release-date={w.release_date}>
+    <p class="kicker">{SITE.weekly} · Week {w.week_no}</p>
+    <h1>{w.title}</h1>
+    <p class="muted"><time datetime={w.release_date}>{formatDate(w.release_date)}</time></p>
+    <div class="prose" set:html={html} />
+    {eps.length > 0 && (
+      <section>
+        <h2>This week's episodes</h2>
+        <ul class="card-list">{eps.map((e) => <EpisodeCard episode={e} />)}</ul>
+      </section>
+    )}
+  </article>
+  <p><a href="/weekly/">All weekly editions</a></p>
+</Base>

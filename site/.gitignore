@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-staging/
+dist-canary/
+.astro/
+.env
+.env.*
+.DS_Store
+dist-mirror/

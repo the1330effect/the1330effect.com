@@ -1,0 +1,18 @@
+{
+  "episode_id": 2,
+  "kural_id": 2,
+  "release_date": "2026-11-28",
+  "theme": "Decisions",
+  "headline": "TEST episode two: placeholder headline about deciding slowly",
+  "tamil_lines": ["[TEST] மாதிரி வரி மூன்று — இது குறள் அல்ல", "[TEST] மாதிரி வரி நான்கு — சோதனைக்காக மட்டும்"],
+  "chapter_id": 1,
+  "chapter_en": "TEST Chapter Alpha",
+  "chapter_ta": "சோதனை அதிகாரம் அ",
+  "plain_meaning": "TEST placeholder plain meaning for episode two. Not a translation of any verse.",
+  "contemporary_context": "TEST placeholder context for episode two, including an ampersand & and 'quotes' to test escaping.",
+  "one_principle": "TEST principle two: separate the reversible from the irreversible.",
+  "one_practice": "TEST practice two: sleep on one decision before you commit to it.",
+  "one_takeaway": "TEST takeaway two: slow down only where it matters.",
+  "alt_text": "TEST poster placeholder.",
+  "attribution": "TEST fixture. Placeholder only; not Thirukkural text."
+}

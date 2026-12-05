@@ -1,0 +1,16 @@
+---
+import Page from '../components/Page.astro';
+import { SITE } from '../config';
+---
+<Page title="Corrections" description="How we correct mistakes, and the public log of corrections.">
+  <p>We aim to be accurate about the original text, its meaning and any modern evidence we cite. When we get something wrong, we fix it openly.</p>
+  <h2>How corrections work</h2>
+  <ul>
+    <li>A correction creates a new version of the episode; the episode and Kural numbers never change.</li>
+    <li>Each correction is listed below with the date and a short description of what changed.</li>
+  </ul>
+  <h2>Report an error</h2>
+  <p>Write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> with the episode number and what you believe is wrong.</p>
+  <h2>Corrections log</h2>
+  <p class="empty">No corrections have been published.</p>
+</Page>

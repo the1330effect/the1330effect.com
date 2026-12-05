@@ -1,0 +1,8 @@
+---
+import Page from '../components/Page.astro';
+import { SITE } from '../config';
+---
+<Page title="Contact" description={`Contact ${SITE.name}.`}>
+  <p>For questions, feedback or corrections, write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+  <p>To report an error in an episode, please include the episode number. See also <a href="/corrections/">Corrections</a>.</p>
+</Page>

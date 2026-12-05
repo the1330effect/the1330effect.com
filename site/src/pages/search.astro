@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search released episodes and weekly editions.">
+  <h1>Search</h1>
+  <p>Search covers released episodes and weekly editions only. The index is built at publish time and runs in your browser; queries are not sent anywhere.</p>
+  <div id="search"></div>
+  <noscript>
+    <p class="empty">Search needs JavaScript. Everything is still readable without it: browse the <a href="/archive/">archive</a>, the <a href="/kural/">Kural index</a>, <a href="/theme/">themes</a> or <a href="/chapter/">chapters</a>.</p>
+  </noscript>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.PagefindUI) new PagefindUI({ element: '#search', showImages: false, showSubResults: false });
+    });
+  </script>
+</Base>
