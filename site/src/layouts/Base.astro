@@ -98,9 +98,10 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
             <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span>Menu</summary>
             <ul>
               {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+              <li class="menu-sub"><a href="/subscribe/">Subscribe</a></li>
             </ul>
           </details>
-          <a class="btn btn--small" href="/subscribe/" aria-current={isCurrent('/subscribe/') ? 'page' : undefined}>Subscribe</a>
+          <a class="btn btn--small nav-sub" href="/subscribe/" aria-current={isCurrent('/subscribe/') ? 'page' : undefined}>Subscribe</a>
         </nav>
       </div>
     </header>
