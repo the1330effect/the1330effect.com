@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { COLLECTIONS, PREPARATION_STEPS, SITE } from '../config';
+export function getStaticPaths() {
+  return COLLECTIONS.filter((c) => !c.live).map((c) => ({ params: { collection: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const others = COLLECTIONS.filter((x) => x.id !== c.id);
+---
+<Base title={c.name} description={`${c.name}: ${c.lens} A future collection of ${SITE.library}, in preparation.`}>
+  <p class="kicker">{SITE.library} · in preparation</p>
+  <section class="split" style={`--accent:${c.accent}; align-items:center`}>
+    <div class="stream-hero">
+      <h1 style="margin-top:0">{c.name}</h1>
+      <p class="lede">{c.lens}</p>
+      <p>{c.about}</p>
+      <p class="muted">Source: <b style="color:var(--charcoal)">{c.source}</b>{c.sourceNative && <span> (<span lang="ta">{c.sourceNative}</span>)</span>} · {c.cadence} · {c.hoped}</p>
+    </div>
+    <img class="illo" src={`/illustrations/${c.illustration}.svg`} alt="" width="480" height="320" />
+  </section>
+
+  <p class="empty" style="margin-top:2rem">
+    Nothing has been published in this collection yet. This page will fill in once the collection opens. Until then, the
+    <a href="/kural/">daily Kural</a> continues every morning.
+  </p>
+
+  <section class="section split split--even">
+    <div>
+      <h2 style="margin-top:0">How each piece will be shaped</h2>
+      <ol class="format">{c.format.map((f) => <li>{f}</li>)}</ol>
+      <p class="muted" style="margin-top:1rem">The original text, in its own language and script, always comes first. A spiritual text stays spiritual; we will not turn it into business advice, and we will not ask you to adopt any belief.</p>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Before it opens</h2>
+      <ul class="checklist">{PREPARATION_STEPS.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Other collections</h2>
+    <ul class="chips">
+      {others.map((o) => <li><a href={`/${o.slug}/`}>{o.name}</a></li>)}
+      <li><a href="/library/">The whole library</a></li>
+    </ul>
+  </section>
+</Base>

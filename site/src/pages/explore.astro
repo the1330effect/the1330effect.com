@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { CALENDAR_THEMES, COLLECTIONS, SITE } from '../config';
+import { episodes, themeUrl, chapterUrl, releasedCount } from '../lib/site';
+const count = (t: string) => episodes.filter((e) => e.theme === t).length;
+const chapters = [...new Map(episodes.map((e) => [e.chapter_id, e])).values()].sort((a, b) => a.chapter_id - b.chapter_id);
+const books = [
+  { ta: 'அறம்', en: 'Aram · Virtue', from: 1, to: 38 },
+  { ta: 'பொருள்', en: 'Porul · Wealth and public life', from: 39, to: 108 },
+  { ta: 'இன்பம்', en: 'Inbam · Love', from: 109, to: 133 },
+].map((b) => ({ ...b, n: episodes.filter((e) => e.chapter_id >= b.from && e.chapter_id <= b.to).length }));
+---
+<Base title="Explore" description="Find your way into the library by theme, book, chapter or collection.">
+  <section class="split" style="align-items:center">
+    <div>
+      <p class="kicker">Explore</p>
+      <h1>Find your own way in</h1>
+      <p class="lede">Read by the day's theme, by the book and chapter a couplet comes from, or by collection. Only published episodes are listed{releasedCount === 0 ? ', so most of this fills in from 1 January 2027' : ''}.</p>
+    </div>
+    <img class="illo" src="/illustrations/river.svg" alt="" width="480" height="320" />
+  </section>
+
+  <h2>By theme</h2>
+  <ul class="week-list">
+    {CALENDAR_THEMES.map((c) => (
+      <li><span class="wk-day">{c.day}</span><a class="wk-theme" href={themeUrl(c.theme)}>{c.theme}</a><span class="muted small">{count(c.theme)} published</span></li>
+    ))}
+  </ul>
+
+  <h2>By book</h2>
+  <ul class="books-legend">
+    {books.map((b) => <li><b><span lang="ta">{b.ta}</span></b><span>{b.en} · chapters {b.from}–{b.to} · {b.n} published</span></li>)}
+  </ul>
+
+  <h2>By chapter</h2>
+  {chapters.length === 0
+    ? <p class="empty">Chapters appear here as their first couplet is published. See the <a href="/chapter/">chapter list</a>.</p>
+    : <ul class="chips">{chapters.map((e) => <li><a href={chapterUrl(e.chapter_id)}>{e.chapter_id}. {e.chapter_en}</a></li>)}</ul>}
+
+  <h2>By collection</h2>
+  <ul class="chips">
+    {COLLECTIONS.map((c) => <li><a href={`/${c.slug}/`}>{c.name}{!c.live && ' (in preparation)'}</a></li>)}
+  </ul>
+  <p class="muted" style="margin-top:2rem">Looking for something specific? <a href="/search/">Search {SITE.library}</a>.</p>
+</Base>

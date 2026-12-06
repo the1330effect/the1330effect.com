@@ -2,7 +2,7 @@
 import '@fontsource-variable/nunito';
 import '@fontsource-variable/noto-sans-tamil';
 import '../styles/global.css';
-import { SITE } from '../config';
+import { SITE, COLLECTIONS } from '../config';
 import { env } from '../lib/site';
 
 interface Props {
@@ -27,10 +27,16 @@ const ogAlt = ogImage ? ogImageAlt : `${SITE.name} logo: an open book under a ri
 const nav = [
   { href: '/today/', label: 'Today' },
   { href: '/archive/', label: 'Archive' },
-  { href: '/kural/', label: 'Kural index' },
-  { href: '/weekly/', label: 'Weekly' },
+  { href: '/library/', label: 'Library' },
+  { href: '/explore/', label: 'Explore' },
   { href: '/about/', label: 'About' },
   { href: '/search/', label: 'Search' },
+];
+const readNav = [
+  { href: '/today/', label: "Today's Effect" },
+  { href: '/archive/', label: 'All episodes' },
+  { href: '/kural/', label: 'Kural index' },
+  { href: '/weekly/', label: 'The Weekly Effect' },
 ];
 const footerNav = [
   { href: '/methodology/', label: 'Methodology' },
@@ -56,7 +62,7 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#F2ECE0" />
+    <meta name="theme-color" content="#F8F4EC" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title ?? `${SITE.name}: ${SITE.tagline}`} />
     <meta property="og:description" content={description} />
@@ -104,17 +110,24 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
     <footer class="site-footer">
       <div class="wrap grid">
         <div>
-          <a class="footer-brand" href="/"><img src="/brand/mark-96.png" alt="" width="44" height="44" /><span>{SITE.name}</span></a>
+          <a class="footer-brand" href="/"><img src="/brand/mark-96.png" alt="" width="40" height="40" /><span>{SITE.name}</span></a>
           <p class="signature">{SITE.signature}</p>
           <p class="fine">
-            Verses by Thiruvalluvar (Thirukkural). Curated by {SITE.curator}. Editorial interpretation on this site is
-            prepared with AI assistance and reviewed by the curator; it is not presented as the curator's sole authorship.
-            {SITE.name} claims no ownership of the original verses. Content license: {SITE.contentLicense}.
+            The verses are Thiruvalluvar's; we claim no ownership of them. Each episode is drafted with AI assistance,
+            then read, checked and approved by the curator, {SITE.curator}, before it is published. It is not presented
+            as the curator's sole authorship. Content license: {SITE.contentLicense}.
           </p>
         </div>
-        <nav aria-label="Footer">
+        <nav aria-label="Read">
           <p class="foot-h">Read</p>
-          <ul>{nav.slice(0, 4).map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+          <ul>{readNav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </nav>
+        <nav aria-label="Collections">
+          <p class="foot-h">Collections</p>
+          <ul>
+            <li><a href="/library/">The 1330 Library</a></li>
+            {COLLECTIONS.map((c) => <li><a href={`/${c.slug}/`}>{c.name.replace('The ', '')}</a></li>)}
+          </ul>
         </nav>
         <nav aria-label="Project">
           <p class="foot-h">Project</p>

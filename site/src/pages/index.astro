@@ -1,132 +1,155 @@
 ---
 import Base from '../layouts/Base.astro';
 import EpisodeList from '../components/EpisodeList.astro';
-import { SITE, SUBSCRIBE_LINKS, CALENDAR_THEMES } from '../config';
+import { SITE, SUBSCRIBE_LINKS, CALENDAR_THEMES, COLLECTIONS } from '../config';
 import { episodes, releasedCount, TOTAL_KURALS, LAUNCH_ISO, ctx } from '../lib/site';
 const latest = episodes.slice(0, 6);
 const launched = ctx.launched;
-const pct = Math.round((1000 * releasedCount) / TOTAL_KURALS) / 10;
 const substack = SUBSCRIBE_LINKS.substack.trim();
-const anatomy = [
-  { n: '01', t: 'The verse', d: 'One couplet in the original Tamil, with its chapter, exactly as Thiruvalluvar wrote it.' },
-  { n: '02', t: 'Plain meaning', d: 'What the verse says, in clear English a twelve-year-old and a CEO both understand.' },
-  { n: '03', t: "Today's situation", d: 'One real situation from work, study, family or community where the idea applies.' },
-  { n: '04', t: 'One principle, one practice', d: 'A transferable principle, and one action you can take today in under fifteen minutes.' },
-  { n: '05', t: 'One takeaway', d: 'A single sentence worth remembering, and carrying into tomorrow.' },
+const morning = [
+  { t: 'The couplet', d: 'Two lines in Tamil, exactly as Thiruvalluvar wrote them, with the chapter they belong to.' },
+  { t: 'What it says', d: 'The plain meaning in clear English, kept separate from our interpretation.' },
+  { t: 'Where it shows up today', d: 'One real situation at work, at home or in the community where the idea applies.' },
+  { t: 'One principle, one practice', d: 'Something to understand, and one small thing to do today in fifteen minutes or less.' },
+  { t: 'A line to carry', d: 'A single sentence to remember on the way out of the door.' },
 ];
-const promises = [
-  { t: 'Verse first', d: 'We separate what the verse says from how we interpret it, and label interpretation as interpretation.' },
-  { t: 'Claims checked', d: 'Any factual claim is checked against a primary source before it appears. Unverifiable claims are dropped.' },
-  { t: 'No false prophecy', d: 'We never claim an ancient verse predicted a modern discovery.' },
-  { t: 'Human reviewed', d: `Drafting is AI-assisted. Every episode is read and approved by the curator, ${SITE.curator}, before release.` },
+const honest = [
+  { t: 'The verse comes first', d: 'We show what the couplet says before we say what we make of it, and we label interpretation as interpretation.' },
+  { t: 'Facts are checked', d: 'Any factual claim is checked against a primary source. If it cannot be verified, it is left out.' },
+  { t: 'No false prophecy', d: 'We never claim that an ancient verse predicted a modern discovery.' },
+  { t: 'A person reads every one', d: `Drafting is AI-assisted. Every episode is read and approved by the curator, ${SITE.curator}, before release.` },
 ];
 ---
 <Base>
   <section class="home-hero">
-    <div class="home-hero__copy">
-      <p class="kicker">{launched ? `${SITE.daily} · ${releasedCount} of ${TOTAL_KURALS} released` : `Launching ${SITE.launchLabel}`}</p>
-      <h1 class="display">One Day.<br />One Principle.<br />One Practice.</h1>
-      <p class="tagline">{SITE.tagline}</p>
-      <p class="lede">{SITE.description.replace(/\s*Wisdom, Applied\.$/, "")}</p>
+    <div>
+      <p class="kicker">{launched ? `${SITE.daily} · ${releasedCount} of ${TOTAL_KURALS} so far` : 'A daily reading from the Thirukkural'}</p>
+      <h1>One couplet a day, and <em>one small thing</em> to do with it.</h1>
+      <p class="lede">
+        The Thirukkural is 1,330 short couplets on how to live and work well, traditionally attributed to Thiruvalluvar.
+        Each morning we take one, explain it plainly, and offer a single practice for the day. It takes about three minutes to read.
+      </p>
       {!launched && (
-        <div class="countdown" data-launch={LAUNCH_ISO} aria-label={`First Daily Effect: ${SITE.launchLabel}`}>
-          <div><strong data-u="d">--</strong><span>days</span></div>
-          <div><strong data-u="h">--</strong><span>hours</span></div>
-          <div><strong data-u="m">--</strong><span>minutes</span></div>
-        </div>
+        <p class="launch-line" data-launch={LAUNCH_ISO}>
+          The first one arrives on <strong>Friday, 1 January 2027</strong>, at 7 in the morning, India time<span class="days-left"></span>.
+        </p>
       )}
       <div class="cta-row">
         {launched
           ? <a class="btn" href="/today/">Read today's Effect</a>
           : (substack ? <a class="btn" href={substack} rel="noopener">Subscribe free on Substack</a> : <a class="btn" href="/subscribe/">How to subscribe</a>)}
-        <a class="btn btn--ghost" href="#how">How it works</a>
+        <a class="btn btn--ghost" href="#morning">What a morning looks like</a>
       </div>
     </div>
-    <div class="home-hero__art" aria-hidden="true">
-      <div class="halo"></div>
-      <img src="/brand/mark-480.png" alt="" width="480" height="480" />
-    </div>
-  </section>
-
-  <section class="journey" aria-labelledby="journey-h">
-    <h2 id="journey-h" class="sr-only">The journey</h2>
-    <ul class="stats">
-      <li><strong>1,330</strong><span>couplets, one a day</span></li>
-      <li><strong>133</strong><span>chapters</span></li>
-      <li><strong>3</strong><span>books: virtue, wealth, love</span></li>
-      <li><strong>3.6</strong><span>years, to August 2030</span></li>
-    </ul>
-    <div class="journey-bar">
-      <div class="journey-bar__label"><span>{releasedCount} of {TOTAL_KURALS} released</span><span>{pct}%</span></div>
-      <div class="journey-bar__track" role="progressbar" aria-valuemin="0" aria-valuemax={TOTAL_KURALS} aria-valuenow={releasedCount} aria-label="Couplets released">
-        <i style={`width:${Math.max(pct, 0)}%`}></i>
-      </div>
-      {!launched && <p class="muted">The counter shows episodes actually released, not days elapsed.</p>}
-    </div>
+    <figure class="home-hero__art">
+      <img class="illo" src="/illustrations/lamp.svg" alt="" width="480" height="320" />
+      <figcaption>A small lamp, lit each morning.</figcaption>
+    </figure>
   </section>
 
   {latest.length > 0 && (
     <section>
-      <div class="section-head"><h2>Latest from {SITE.library}</h2>{releasedCount > latest.length && <a href="/archive/">Full archive →</a>}</div>
+      <div class="section-head"><h2>Recently in {SITE.library}</h2>{releasedCount > latest.length && <a class="link-arrow" href="/archive/">All episodes</a>}</div>
       <EpisodeList episodes={latest} />
     </section>
   )}
 
-  <section id="how" class="anatomy">
-    <div class="section-head"><h2>What every Daily Effect gives you</h2></div>
-    <ol class="steps">
-      {anatomy.map((a) => (
-        <li><span class="step-n">{a.n}</span><h3>{a.t}</h3><p>{a.d}</p></li>
-      ))}
-    </ol>
-    <p class="muted">Released every morning at 07:00 IST on this site, with a poster for sharing. Every Sunday, {SITE.weekly} connects the week's seven ideas.</p>
-  </section>
-
-  <section class="week">
-    <div class="section-head"><h2>A rhythm for the week</h2></div>
-    <p class="prose">Each weekday has a lens. The verse comes first; the lens only shapes where we look for today's situation.</p>
-    <ul class="week-grid">
-      {CALENDAR_THEMES.map((c) => (
-        <li data-day={c.day}><span class="wk-day">{c.day}</span><span class="wk-theme">{c.theme}</span></li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="promises">
-    <div class="section-head"><h2>How we keep it honest</h2><a href="/methodology/">Methodology →</a></div>
-    <ul class="promise-grid">
-      {promises.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
-    </ul>
-  </section>
-
-  <section class="subscribe-band">
+  <section id="morning" class="section split">
     <div>
-      <p class="kicker kicker--light">Free · no ads · unsubscribe anytime</p>
-      <h2>Start the 1,330-day journey</h2>
-      <p>{launched ? 'Get each Daily Effect and the Sunday Weekly Effect.' : `The first Daily Effect arrives ${SITE.launchLabel}. Subscribe now and it reaches you on day one.`}</p>
+      <p class="kicker">Each morning</p>
+      <h2 style="margin-top:0.4rem">Five parts, about three minutes</h2>
+      <p class="muted">Released at 07:00 IST on this site, with a poster for sharing. On Sundays, {SITE.weekly} gathers the week's seven ideas into one letter.</p>
+      <img class="illo illo--small" src="/illustrations/sapling.svg" alt="" width="480" height="320" loading="lazy" style="max-width:14rem;margin-top:1rem" />
+    </div>
+    <ol class="morning">
+      {morning.map((m) => <li><h3>{m.t}</h3><p>{m.d}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="section split split--even">
+    <div>
+      <p class="kicker">About the book</p>
+      <h2 style="margin-top:0.4rem">133 chapters, ten couplets each</h2>
+      <p>
+        The Thirukkural is arranged in three books. We will go through all 1,330 couplets, each exactly once, but not in
+        order, so that a week can move between virtue, livelihood and love the way real life does.
+      </p>
+      <ul class="facts">
+        <li><strong>1,330</strong>couplets</li>
+        <li><strong>133</strong>chapters</li>
+        <li><strong>1,330</strong>mornings, to August 2030</li>
+      </ul>
+    </div>
+    <div class="books" aria-label="The three books of the Thirukkural, by number of couplets">
+      <div class="books-bar" aria-hidden="true"><i class="b1" style="flex:380"></i><i class="b2" style="flex:700"></i><i class="b3" style="flex:250"></i></div>
+      <ul class="books-legend">
+        <li><b><span lang="ta">அறம்</span> Aram</b><span>Virtue · 38 chapters, 380 couplets</span></li>
+        <li><b><span lang="ta">பொருள்</span> Porul</b><span>Wealth and public life · 70 chapters, 700 couplets</span></li>
+        <li><b><span lang="ta">இன்பம்</span> Inbam</b><span>Love · 25 chapters, 250 couplets</span></li>
+      </ul>
+      <p class="muted" style="margin-top:1rem">Browse by <a href="/chapter/">chapter</a>, or by <a href="/kural/">Kural number</a>, as episodes are released.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="kicker">The week has a rhythm</p>
+    <h2 style="margin-top:0.4rem">Each day looks through a different window</h2>
+    <p class="prose muted">The verse always comes first. The day's theme only shapes where we look for today's situation.</p>
+    <ul class="week-list">
+      {CALENDAR_THEMES.map((c) => <li data-day={c.day}><span class="wk-day">{c.day}</span><span class="wk-theme">{c.theme}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="section split">
+    <div>
+      <p class="kicker">The 1330 Library</p>
+      <h2 style="margin-top:0.4rem">One library, with room to grow</h2>
+      <p class="muted">The Kural comes first, every day. Other collections are being prepared slowly and carefully, and will appear only when their sources and reviewers are in place.</p>
+      <a class="link-arrow" href="/library/">Visit the library</a>
+    </div>
+    <ul class="collections">
+      {COLLECTIONS.map((c) => (
+        <li class="collection" style={`--accent:${c.accent}`}>
+          <h3><span class="dot" aria-hidden="true"></span><a href={`/${c.slug}/`}>{c.name}</a></h3>
+          <p>{c.source}</p>
+          <span class={`status ${c.live ? 'status--live' : 'status--soon'}`}>{c.live ? (launched ? 'Daily' : 'From 1 Jan 2027') : 'In preparation'}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head" style="margin-top:0"><h2>How we keep it honest</h2><a class="link-arrow" href="/methodology/">Our methodology</a></div>
+    <ul class="honest">
+      {honest.map((h) => <li><b>{h.t}</b><span>{h.d}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="subscribe-note">
+    <img class="illo" src="/illustrations/sunrise.svg" alt="" width="480" height="320" loading="lazy" />
+    <div>
+      <h2>Start on the first morning</h2>
+      <p>{launched ? 'Get each Daily Effect and the Sunday letter. Free, no ads, leave any time.' : `Subscribe now and the first Daily Effect reaches you on ${SITE.launchLabel}. Free, no ads, leave any time.`}</p>
     </div>
     <div class="cta-row">
-      {substack && <a class="btn btn--light" href={substack} rel="noopener">Subscribe on Substack</a>}
-      <a class="btn btn--outline-light" href="/subscribe/">All channels</a>
-      <a class="btn btn--outline-light" href="/rss.xml">RSS</a>
+      {substack && <a class="btn" href={substack} rel="noopener">Subscribe on Substack</a>}
+      <a class="btn btn--ghost" href="/subscribe/">Other ways</a>
     </div>
   </section>
 </Base>
 
 <script is:inline>
   (function () {
-    var el = document.querySelector('.countdown');
-    if (!el) return;
-    var t = Date.parse(el.dataset.launch);
-    if (isNaN(t)) return;
-    function tick() {
-      var s = Math.max(0, Math.floor((t - Date.now()) / 1000));
-      var v = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60) };
-      for (var k in v) { var n = el.querySelector('[data-u="' + k + '"]'); if (n) n.textContent = String(v[k]).padStart(2, '0'); }
+    var el = document.querySelector('.launch-line');
+    if (el) {
+      var t = Date.parse(el.dataset.launch);
+      var d = Math.ceil((t - Date.now()) / 86400000);
+      var s = el.querySelector('.days-left');
+      if (s && d > 1) s.textContent = ', ' + d + ' days from now';
+      else if (s && d === 1) s.textContent = ', tomorrow';
     }
-    tick(); setInterval(tick, 30000);
     var today = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Kolkata' });
-    var li = document.querySelector('.week-grid [data-day="' + today + '"]');
+    var li = document.querySelector('.week-list [data-day="' + today + '"]');
     if (li) li.classList.add('is-today');
   })();
 </script>

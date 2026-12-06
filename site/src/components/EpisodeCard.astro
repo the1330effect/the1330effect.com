@@ -6,8 +6,8 @@ const { episode: e, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
 ---
 <li class="card" data-episode-id={e.episode_id} data-release-date={e.release_date}>
-  <p class="kicker">Episode {pad(e.episode_id)} · {e.theme}</p>
+  <p class="kicker kicker--plain">{e.theme}</p>
   <H><a href={episodeUrl(e)}>{e.headline}</a></H>
-  <p class="muted"><time datetime={e.release_date}>{formatDate(e.release_date)}</time> · Kural {e.kural_id}</p>
+  <p class="muted"><time datetime={e.release_date}>{formatDate(e.release_date)}</time> · Kural {e.kural_id} · No. {pad(e.episode_id)}</p>
   <p class="take">{e.one_takeaway}</p>
 </li>

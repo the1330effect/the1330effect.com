@@ -1,19 +1,29 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { SITE } from '../../config';
-import { episodes, episodeUrl, chapterUrl, formatDate, pad, TOTAL_KURALS } from '../../lib/site';
+import { SITE, COLLECTIONS } from '../../config';
+import { episodes, episodeUrl, chapterUrl, formatDate, pad, TOTAL_KURALS, ctx } from '../../lib/site';
+const c = COLLECTIONS.find((x) => x.id === 'KUR')!;
 const byKural = [...episodes].sort((a, b) => a.kural_id - b.kural_id);
 ---
-<Base title="Kural index" description="Released Kurals in canonical order, 1 to 1330.">
+<Base title={`${c.name}: Kural index`} description="The Kural Effect: one Thirukkural couplet every morning. Released Kurals in canonical order, 1 to 1330.">
   <p class="kicker">{SITE.library}</p>
-  <h1>Kural index</h1>
-  <p>Episodes follow a curated order, not the canonical one. This index lists released Kurals by Kural number ({byKural.length} of {TOTAL_KURALS}).</p>
+  <section class="split" style={`--accent:${c.accent}; align-items:center`}>
+    <div class="stream-hero">
+      <h1 style="margin-top:0">{c.name}</h1>
+      <p class="lede">{c.about}</p>
+      <p class="muted">Source: <b style="color:var(--charcoal)">{c.source}</b> (<span lang="ta">{c.sourceNative}</span>) · {c.cadence} · <a href="/kural/rss.xml">RSS</a></p>
+    </div>
+    <img class="illo" src="/illustrations/lamp.svg" alt="" width="480" height="320" />
+  </section>
+
+  <h2>Kural index</h2>
+  <p class="prose muted">Episodes follow a curated order, not the book's. This index lists the published couplets by number: {byKural.length} of {TOTAL_KURALS} so far.</p>
   {byKural.length === 0 ? (
-    <p class="empty">No Kurals released yet. The first Daily Effect arrives {SITE.launchLabel}.</p>
+    <p class="empty">No couplets have been published yet. The first Daily Effect arrives {SITE.launchLabel}.</p>
   ) : (
     <table>
-      <caption class="muted" style="text-align:left">Released Kurals by number</caption>
-      <thead><tr><th scope="col">Kural</th><th scope="col">Chapter</th><th scope="col">Episode</th><th scope="col">Released</th></tr></thead>
+      <caption class="sr-only">Published Kurals by number</caption>
+      <thead><tr><th scope="col">Kural</th><th scope="col">Chapter</th><th scope="col">Episode</th><th scope="col">Published</th></tr></thead>
       <tbody>
         {byKural.map((e) => (
           <tr data-episode-id={e.episode_id} data-release-date={e.release_date}>

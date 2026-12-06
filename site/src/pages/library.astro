@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, COLLECTIONS } from '../config';
+import { releasedCount, TOTAL_KURALS, ctx } from '../lib/site';
+---
+<Base title="The 1330 Library" description="The collections of The 1330 Effect: the daily Kural, and other works being prepared with care.">
+  <section class="split" style="align-items:center">
+    <div>
+      <p class="kicker">{SITE.library}</p>
+      <h1>One library, read slowly</h1>
+      <p class="lede">
+        The 1330 Effect began with the Thirukkural, and the Kural stays at its heart: one couplet every morning until all 1,330 have been read.
+        Alongside it, we are preparing other collections from India's wisdom literature. They will open only when they are ready.
+      </p>
+    </div>
+    <img class="illo" src="/illustrations/banyan.svg" alt="" width="480" height="320" />
+  </section>
+
+  <h2>The collections</h2>
+  <ul class="collections">
+    {COLLECTIONS.map((c) => (
+      <li class="collection" style={`--accent:${c.accent}`}>
+        <h3><span class="dot" aria-hidden="true"></span><a href={`/${c.slug}/`}>{c.name}</a></h3>
+        <p><b style="color:var(--charcoal)">{c.source}</b>{c.sourceNative && <span> · <span lang="ta">{c.sourceNative}</span></span>}<br />{c.lens}</p>
+        <span class={`status ${c.live ? 'status--live' : 'status--soon'}`}>
+          {c.live ? (ctx.launched ? `${releasedCount} of ${TOTAL_KURALS} released` : 'From 1 Jan 2027') : 'In preparation'}
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <section class="section split">
+    <div>
+      <h2 style="margin-top:0">What "in preparation" means</h2>
+      <p class="muted">We would rather open a collection late than quote a text we have not checked. Nothing appears here until it is ready, and there are no placeholder entries.</p>
+    </div>
+    <div>
+      <p class="note">Hoped-for dates are intentions, not promises. If a collection needs more time, it gets more time, and the daily Kural is never delayed for it.</p>
+      <p style="margin-top:1.25rem"><a class="link-arrow" href="/methodology/">How sources and reviews work</a></p>
+    </div>
+  </section>
+</Base>

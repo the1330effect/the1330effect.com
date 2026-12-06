@@ -8,5 +8,9 @@ export const BRAND = {
   gold: '#AD955D',
   // Derived tints (not brand primaries):
   ivoryDeep: '#E8E0CF', // card background
-  terracottaText: '#984A32', // terracotta darkened for small text; brand terracotta is 4.37:1 on ivory (AA large only)
+  terracottaText: '#984A32',
+  paper: '#F8F4EC', // page background (v2 reading room)
+  surface: '#FFFDF8', // reading cards
+  inkSoft: '#4A4D44', // secondary text
+  sage: '#607E73', // decorative / stream accent // terracotta darkened for small text; brand terracotta is 4.37:1 on ivory (AA large only)
 };

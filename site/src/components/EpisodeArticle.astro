@@ -12,12 +12,13 @@ const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined;
 ---
 <article data-pagefind-body data-episode-id={e.episode_id} data-release-date={e.release_date}>
   <header class="ep-head">
-    <p class="kicker">{SITE.daily} · Episode {pad(e.episode_id)} of 1330</p>
+    <p class="kicker">{SITE.daily} · {e.theme}</p>
     <h1>{e.headline}</h1>
+    <p class="muted"><time datetime={e.release_date}>{formatDate(e.release_date)}</time> · Episode {pad(e.episode_id)} of 1,330 · Kural {e.kural_id}</p>
   </header>
 
   <div class="ep-layout">
-    <div>
+    <div class="ep-body">
       <figure class="verse-panel">
         <blockquote lang="ta">
           <p>{e.tamil_lines[0]}</p>
@@ -30,19 +31,19 @@ const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined;
       </figure>
 
       <section class="prose">
-        <h2>Plain meaning</h2>
+        <h2>What it says</h2>
         <p>{e.plain_meaning}</p>
-        <h2>Today's situation <span class="muted">(editorial interpretation)</span></h2>
+        <h2>Where it shows up today <span class="muted">· our interpretation</span></h2>
         <p>{e.contemporary_context}</p>
       </section>
 
       <div class="ep-cards">
         <section class="ep-card"><h2>One principle</h2><p>{e.one_principle}</p></section>
-        <section class="ep-card ep-card--practice"><h2>One practice, today</h2><p>{e.one_practice}</p></section>
+        <section class="ep-card ep-card--practice"><h2>One practice for today</h2><p>{e.one_practice}</p></section>
       </div>
 
       <section class="prose">
-        <h2 class="sr-only">One takeaway</h2>
+        <h2 class="sr-only">A line to carry</h2>
         <blockquote class="takeaway-quote"><p>{e.one_takeaway}</p></blockquote>
       </section>
 
@@ -56,7 +57,6 @@ const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined;
         </figure>
       )}
       <ul class="meta">
-        <li><time datetime={e.release_date}>{formatDate(e.release_date)}</time></li>
         <li>Kural <strong>{e.kural_id}</strong> of 1330</li>
         <li>Theme: <a href={themeUrl(e.theme)}>{e.theme}</a></li>
       </ul>
@@ -68,7 +68,6 @@ const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined;
     {prev && <a class="prev" href={episodeUrl(prev)}><span>← Previous</span><b>{prev.headline}</b></a>}
     {next && <a class="next" href={episodeUrl(next)}><span>Next →</span><b>{next.headline}</b></a>}
   </nav>
-  <p class="signature">{SITE.signature}</p>
 </article>
 
 <script is:inline>

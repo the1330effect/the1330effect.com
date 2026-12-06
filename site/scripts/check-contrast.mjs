@@ -28,6 +28,17 @@ const PAIRS = [
   ['charcoal', 'ivoryDeep', 4.5, 'card text'],
   ['indigo', 'ivoryDeep', 4.5, 'card links'],
   ['terracottaText', 'ivoryDeep', 4.5, 'card kicker'],
+  ['charcoal', 'paper', 4.5, 'body text on page'],
+  ['inkSoft', 'paper', 4.5, 'secondary text on page'],
+  ['inkSoft', 'ivory', 4.5, 'secondary text on soft panels and footer'],
+  ['inkSoft', 'surface', 4.5, 'secondary text on cards'],
+  ['charcoal', 'surface', 4.5, 'card text'],
+  ['indigo', 'paper', 4.5, 'links on page'],
+  ['indigo', 'surface', 4.5, 'links on cards'],
+  ['terracottaText', 'paper', 4.5, 'eyebrow labels'],
+  ['terracottaText', 'ivory', 4.5, 'footer headings'],
+  ['terracotta', 'paper', 3.0, 'large accent words in headings only'],
+  ['ivory', 'indigo', 4.5, 'button text'],
   ['gold', 'ivory', 0, 'decorative only (ripple strokes, rules) - never text'],
 ];
 
