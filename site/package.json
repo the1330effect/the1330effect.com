@@ -6,7 +6,7 @@
   "description": "Static public website for The 1330 Effect (Astro + Pagefind).",
   "license": "UNLICENSED",
   "engines": {
-    "node": ">=20.3.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
@@ -20,11 +20,11 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/rss": "4.0.20",
-    "@astrojs/sitemap": "3.7.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/noto-sans-tamil": "5.3.0",
     "@fontsource-variable/nunito": "5.3.0",
-    "astro": "5.18.2",
+    "astro": "^7.4.14",
     "marked": "18.4.0",
     "pagefind": "1.6.0"
   }
