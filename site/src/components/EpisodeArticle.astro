@@ -9,6 +9,12 @@ const sorted = [...episodes].sort((a, b) => a.episode_id - b.episode_id);
 const i = sorted.findIndex((x) => x.episode_id === e.episode_id);
 const prev = i > 0 ? sorted[i - 1] : undefined;
 const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined;
+// Show the source edition as a readable link rather than a raw (Tamil, percent-encoded) URL.
+const attrMatch = /^(.*?)\((https?:\/\/[^)\s]+)\)(.*)$/s.exec(e.attribution);
+const attrBefore = attrMatch ? `${attrMatch[1].trimEnd()} (` : e.attribution;
+const attrUrl = attrMatch?.[2];
+const attrLabel = attrUrl?.includes('wikisource.org') ? 'Tamil Wikisource' : 'source edition';
+const attrAfter = attrMatch ? `)${attrMatch[3]}` : '';
 ---
 <article data-pagefind-body data-episode-id={e.episode_id} data-release-date={e.release_date}>
   <header class="ep-head">
@@ -25,8 +31,7 @@ const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined;
           <p>{e.tamil_lines[1]}</p>
         </blockquote>
         <figcaption>
-          Thiruvalluvar, Thirukkural {e.kural_id} · Chapter <a href={chapterUrl(e.chapter_id)}>{e.chapter_id}: {e.chapter_en}</a>
-          (<span lang="ta">{e.chapter_ta}</span>)
+          Thiruvalluvar, Thirukkural {e.kural_id} · Chapter <a href={chapterUrl(e.chapter_id)}>{e.chapter_id}: {e.chapter_en}</a>{' '}(<span lang="ta">{e.chapter_ta}</span>)
         </figcaption>
       </figure>
 
@@ -47,7 +52,7 @@ const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined;
         <blockquote class="takeaway-quote"><p>{e.one_takeaway}</p></blockquote>
       </section>
 
-      <p class="muted prose">{e.attribution} {e.copyright ?? copyrightLine(Number(e.release_date.slice(0, 4)))}</p>
+      <p class="muted prose">{attrBefore}{attrUrl && <a href={attrUrl}>{attrLabel}</a>}{attrAfter} {e.copyright ?? copyrightLine(Number(e.release_date.slice(0, 4)))}</p>
     </div>
 
     <aside class="ep-aside" aria-label="Episode details">

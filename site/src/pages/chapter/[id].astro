@@ -15,6 +15,7 @@ const first = list[0];
 <Base title={`Chapter ${id}: ${first.chapter_en}`} description={`Released episodes from Thirukkural chapter ${id}.`}>
   <p class="kicker">Chapter {id} of 133</p>
   <h1>{first.chapter_en} <span lang="ta">{first.chapter_ta}</span></h1>
+  <h2 class="sr-only">Episodes</h2>
   <EpisodeList episodes={list} />
   <p><a href="/chapter/">All chapters</a></p>
 </Base>

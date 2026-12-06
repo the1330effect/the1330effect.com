@@ -21,6 +21,7 @@ const byKural = [...episodes].sort((a, b) => a.kural_id - b.kural_id);
   {byKural.length === 0 ? (
     <p class="empty">No couplets have been published yet. The first Daily Effect arrives {SITE.launchLabel}.</p>
   ) : (
+    <div class="table-scroll" role="region" aria-label="Kural index" tabindex="0">
     <table>
       <caption class="sr-only">Published Kurals by number</caption>
       <thead><tr><th scope="col">Kural</th><th scope="col">Chapter</th><th scope="col">Episode</th><th scope="col">Published</th></tr></thead>
@@ -35,5 +36,6 @@ const byKural = [...episodes].sort((a, b) => a.kural_id - b.kural_id);
         ))}
       </tbody>
     </table>
+    </div>
   )}
 </Base>

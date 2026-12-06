@@ -8,5 +8,6 @@ import { episodes, releasedCount, TOTAL_KURALS } from '../lib/site';
   <p class="kicker">{SITE.library}</p>
   <h1>Archive</h1>
   <p>{releasedCount} of {TOTAL_KURALS} released. Newest first. Browse by <a href="/theme/">theme</a>, <a href="/chapter/">chapter</a> or the <a href="/kural/">Kural index</a>.</p>
+  <h2 class="sr-only">Episodes</h2>
   <EpisodeList episodes={episodes} />
 </Base>
