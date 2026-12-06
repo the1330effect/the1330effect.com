@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { SITE } from '../../config';
+import { SITE, copyrightLine } from '../../config';
 import { episodes, episodeUrl, pad, env } from '../../lib/site';
 
 // Per-stream feed for The Kural Effect (daily episodes only; the Sunday letter is in /rss.xml).
@@ -19,6 +19,6 @@ export function GET(context: APIContext) {
     description: 'One Thirukkural couplet every morning, with one principle and one practice.',
     site: context.site ?? env.siteUrl,
     items,
-    customData: '<language>en-us</language>',
+    customData: `<language>en-us</language><copyright>${copyrightLine()}</copyright>`,
   });
 }

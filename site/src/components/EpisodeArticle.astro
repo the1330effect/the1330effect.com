@@ -1,7 +1,7 @@
 ---
 import type { Episode } from '../lib/site';
 import { chapterUrl, episodeUrl, episodes, formatDate, pad, posterUrl, themeUrl } from '../lib/site';
-import { SITE } from '../config';
+import { SITE, copyrightLine } from '../config';
 interface Props { episode: Episode }
 const { episode: e } = Astro.props;
 const poster = posterUrl(e);
@@ -47,7 +47,7 @@ const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined;
         <blockquote class="takeaway-quote"><p>{e.one_takeaway}</p></blockquote>
       </section>
 
-      <p class="muted prose">{e.attribution}</p>
+      <p class="muted prose">{e.attribution} {e.copyright ?? copyrightLine(Number(e.release_date.slice(0, 4)))}</p>
     </div>
 
     <aside class="ep-aside" aria-label="Episode details">

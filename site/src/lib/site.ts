@@ -18,6 +18,7 @@ export interface Episode {
   alt_text: string;
   poster?: string;
   attribution: string;
+  copyright?: string;
 }
 
 export interface Weekly {

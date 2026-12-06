@@ -16,7 +16,10 @@ export const SITE = {
   // Public contact: the hello@ alias only. Never put a personal address here.
   contactEmail: 'hello@the1330effect.com',
   launchLabel: '1 January 2027, 07:00 IST',
-  contentLicense: 'License to be chosen by owner',
+  // Copyright in everything the project originates (editorial text, design, posters, site, feeds).
+  // Thiruvalluvar's verses are public domain and are never claimed.
+  copyrightHolders: 'Bhargavi Gopalan, Ojas Koushik and R Koushik',
+  copyrightFirstYear: 2026,
   productionHost: 'the1330effect.com',
 } as const;
 
@@ -105,3 +108,9 @@ export const PREPARATION_STEPS = [
   'Have a qualified reader of the tradition review the source and the first five pieces.',
   "Get the curator's approval to begin. The daily Kural always comes first.",
 ];
+
+/** e.g. "© 2026–2027 Bhargavi Gopalan, Ojas Koushik and R Koushik. All rights reserved." */
+export function copyrightLine(year: number = new Date().getFullYear()): string {
+  const span = year <= SITE.copyrightFirstYear ? `${SITE.copyrightFirstYear}` : `${SITE.copyrightFirstYear}–${year}`;
+  return `© ${span} ${SITE.copyrightHolders}. All rights reserved.`;
+}

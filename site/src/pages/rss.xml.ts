@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { SITE } from '../config';
+import { SITE, copyrightLine } from '../config';
 import { episodes, weeklies, episodeUrl, weeklyUrl, pad, env } from '../lib/site';
 
 export function GET(context: APIContext) {
@@ -26,6 +26,6 @@ export function GET(context: APIContext) {
     description: `${SITE.tagline} ${SITE.description}`,
     site: context.site ?? env.siteUrl,
     items,
-    customData: '<language>en-us</language>',
+    customData: `<language>en-us</language><copyright>${copyrightLine()}</copyright>`,
   });
 }
