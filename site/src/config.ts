@@ -25,7 +25,7 @@ export const SITE = {
 
 export const SUBSCRIBE_LINKS: { substack: string; linkedin: string; whatsapp: string; telegram: string } = {
   substack: 'https://the1330effect.substack.com',
-  linkedin: '', // LinkedIn Page URL
+  linkedin: 'https://www.linkedin.com/company/the1330effect/',
   whatsapp: '', // WhatsApp Channel invite URL
   telegram: '', // Telegram channel URL (optional)
 };
