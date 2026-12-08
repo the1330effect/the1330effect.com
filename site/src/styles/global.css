@@ -276,6 +276,31 @@ th { font-weight: 700; color: var(--ink-soft); font-size: 0.92rem; }
 .fine { color: var(--ink-soft); font-size: 0.92rem; max-width: 36rem; }
 .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.92rem; color: var(--ink-soft); }
 
+/* footer wordmark band: oversized, cropped "1330 Effect" with a sign-up line above it */
+.site-footer { padding-bottom: 0; overflow: hidden; }
+.foot-mark { margin-top: 3rem; padding-top: 2.25rem; border-top: 1px solid var(--line); }
+.foot-mark__eyebrow { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin: 0 0 1.75rem; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; text-align: center; }
+.foot-mark__label { color: var(--charcoal); }
+.foot-mark__label--soft { color: var(--ink-soft); }
+.foot-mark__rule { flex: 1 1 0; max-width: 16rem; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.foot-mark__rule:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+.foot-mark__dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--terracotta); box-shadow: 0 0 0 4px #AC543926; }
+.foot-mark__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; text-align: center; }
+.site-footer .foot-mark__cta .btn, .site-footer .foot-mark__cta .btn:hover { color: var(--ivory); text-decoration: none; }
+.foot-mark__cta h2 { margin: 0; font-size: clamp(1.1rem, 2.4vw, 1.35rem); font-weight: 700; color: var(--indigo); }
+.foot-mark__word {
+  margin: clamp(1rem, 3vw, 2rem) 0 0; text-align: center; white-space: nowrap; user-select: none;
+  font-size: min(18.5vw, 16rem); font-weight: 800; line-height: 0.78; letter-spacing: -0.035em;
+  height: 0.62em; overflow: hidden; /* crop the baseline, like a title running off the page */
+}
+.foot-mark__word span { background-clip: text; -webkit-background-clip: text; color: transparent; }
+.foot-mark__word .n { background-image: linear-gradient(180deg, #AC5439E6, #AC543966); margin-right: 0.12em; }
+.foot-mark__word .e { background-image: linear-gradient(180deg, #344B5CCC, #344B5C59); }
+@media (max-width: 40rem) {
+  .foot-mark__eyebrow { flex-wrap: wrap; gap: 0.4rem 0.7rem; letter-spacing: 0.14em; }
+  .foot-mark__rule { display: none; }
+}
+
 @media print {
   .site-header nav, .site-footer, .banner, .skip-link { display: none; }
   body { background: #fff; }

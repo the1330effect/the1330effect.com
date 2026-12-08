@@ -138,6 +138,22 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
         </nav>
       </div>
       <div class="wrap foot-base"><span>{SITE.tagline}</span><span>{SITE.subtitle}</span></div>
+      <section class="foot-mark" aria-labelledby="foot-mark-h" data-pagefind-ignore>
+        <div class="wrap">
+          <p class="foot-mark__eyebrow">
+            <span class="foot-mark__rule" aria-hidden="true"></span>
+            <span class="foot-mark__label">{SITE.daily}</span>
+            <span class="foot-mark__dot" aria-hidden="true"></span>
+            <span class="foot-mark__label foot-mark__label--soft">Free, every morning at 07:00 IST</span>
+            <span class="foot-mark__rule" aria-hidden="true"></span>
+          </p>
+          <div class="foot-mark__cta">
+            <h2 id="foot-mark-h">1,330 couplets. One a day. Begins {SITE.launchLabel}.</h2>
+            <a class="btn" href="/subscribe/">Subscribe free</a>
+          </div>
+        </div>
+        <p class="foot-mark__word" aria-hidden="true"><span class="n">1330</span><span class="e">Effect</span></p>
+      </section>
     </footer>
   </body>
 </html>
