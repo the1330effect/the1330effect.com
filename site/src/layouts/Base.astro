@@ -137,9 +137,7 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
           <ul>{footerNav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
         </nav>
       </div>
-      <div class="wrap foot-base"><span>{SITE.tagline}</span><span>{SITE.subtitle}</span></div>
-      <section class="foot-mark" aria-labelledby="foot-mark-h" data-pagefind-ignore>
-        <div class="wrap">
+      <section class="foot-mark wrap" aria-labelledby="foot-mark-h" data-pagefind-ignore>
           <p class="foot-mark__eyebrow">
             <span class="foot-mark__rule" aria-hidden="true"></span>
             <span class="foot-mark__label">{SITE.daily}</span>
@@ -151,9 +149,9 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
             <h2 id="foot-mark-h">1,330 couplets. One a day. Begins {SITE.launchLabel}.</h2>
             <a class="btn" href="/subscribe/">Subscribe free</a>
           </div>
-        </div>
-        <p class="foot-mark__word" aria-hidden="true"><span class="n">1330</span><span class="e">Effect</span></p>
       </section>
+      <p class="foot-mark__word" aria-hidden="true"><span class="n">1330</span><span class="e">Effect</span></p>
+      <div class="wrap foot-base"><span>{SITE.tagline}</span><span>{SITE.subtitle}</span></div>
     </footer>
   </body>
 </html>
