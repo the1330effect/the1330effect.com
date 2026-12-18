@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import EpisodeList from '../components/EpisodeList.astro';
 import { SITE, SUBSCRIBE_LINKS, CALENDAR_THEMES, COLLECTIONS } from '../config';
-import { episodes, releasedCount, TOTAL_KURALS, LAUNCH_ISO, ctx } from '../lib/site';
+import { episodes, releasedCount, TOTAL_KURALS, LAUNCH_ISO, ctx, piecesOf } from '../lib/site';
 const latest = episodes.slice(0, 6);
 const launched = ctx.launched;
 const substack = SUBSCRIBE_LINKS.substack.trim();
@@ -112,7 +112,7 @@ const honest = [
         <li class="collection" style={`--accent:${c.accent}`}>
           <h3><span class="dot" aria-hidden="true"></span><a href={`/${c.slug}/`}>{c.name}</a></h3>
           <p>{c.source}</p>
-          <span class={`status ${c.live ? 'status--live' : 'status--soon'}`}>{c.live ? (launched ? 'Daily' : 'From 1 Jan 2027') : 'In preparation'}</span>
+          <span class={`status ${c.live || piecesOf(c.slug).length ? 'status--live' : 'status--soon'}`}>{c.live ? (launched ? 'Daily' : 'From 1 Jan 2027') : (piecesOf(c.slug).length ? 'Weekly' : 'In preparation')}</span>
         </li>
       ))}
     </ul>

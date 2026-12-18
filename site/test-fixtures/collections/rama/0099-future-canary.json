@@ -1,0 +1,39 @@
+{
+  "collection": "RAM",
+  "slug": "rama",
+  "collection_name": "The Rama Effect",
+  "episode_uid": "RAM-0099",
+  "sequence": 99,
+  "release_date": "2099-12-31",
+  "release_time_ist": "18:00",
+  "theme": "TEST FUTURE-LEAK-CANARY collection theme that must never be built",
+  "passages": [
+    {
+      "passage_id": "test:fixture:1",
+      "reference": "TEST reference 1.1 (placeholder)",
+      "original_text": [
+        "[TEST] भविष्यत् परीक्षा पङ्क्तिः — न प्रकाशनीया",
+        "[TEST] future canary line — never publish"
+      ],
+      "original_language": "sa",
+      "script": "Deva",
+      "transliteration": null,
+      "primary": true
+    }
+  ],
+  "comparison": null,
+  "original_context": "TEST FUTURE-LEAK-CANARY collection setting that must never be built.",
+  "traditional_interpretation": "TEST tradition paragraph for the staging build.",
+  "editorial_application": "TEST FUTURE-LEAK-CANARY collection interpretation.",
+  "analogy_limits": "TEST limits paragraph for the staging build.",
+  "one_principle": "TEST FUTURE-LEAK-CANARY collection principle.",
+  "one_practice": "TEST FUTURE-LEAK-CANARY collection practice.",
+  "one_takeaway": "TEST FUTURE-LEAK-CANARY collection takeaway.",
+  "concepts": [],
+  "source_attributions": [
+    "TEST fixture. Placeholder only; not a real source."
+  ],
+  "attribution": "TEST fixture. Placeholder only; not a real text.",
+  "content_version": 1,
+  "copyright": "TEST copyright line"
+}

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE, COLLECTIONS } from '../config';
-import { releasedCount, TOTAL_KURALS, ctx } from '../lib/site';
+import { releasedCount, TOTAL_KURALS, ctx, piecesOf } from '../lib/site';
 ---
 <Base title="The 1330 Library" description="The collections of The 1330 Effect: the daily Kural, and other works being prepared with care.">
   <section class="split" style="align-items:center">
@@ -22,8 +22,8 @@ import { releasedCount, TOTAL_KURALS, ctx } from '../lib/site';
       <li class="collection" style={`--accent:${c.accent}`}>
         <h3><span class="dot" aria-hidden="true"></span><a href={`/${c.slug}/`}>{c.name}</a></h3>
         <p><b style="color:var(--charcoal)">{c.source}</b>{c.sourceNative && <span> · <span lang="ta">{c.sourceNative}</span></span>}<br />{c.lens}</p>
-        <span class={`status ${c.live ? 'status--live' : 'status--soon'}`}>
-          {c.live ? (ctx.launched ? `${releasedCount} of ${TOTAL_KURALS} released` : 'From 1 Jan 2027') : 'In preparation'}
+        <span class={`status ${c.live || piecesOf(c.slug).length ? 'status--live' : 'status--soon'}`}>
+          {c.live ? (ctx.launched ? `${releasedCount} of ${TOTAL_KURALS} released` : 'From 1 Jan 2027') : (piecesOf(c.slug).length ? `${piecesOf(c.slug).length} published` : 'In preparation')}
         </span>
       </li>
     ))}

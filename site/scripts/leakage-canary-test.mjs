@@ -25,10 +25,12 @@ try {
   const p = run('npx', ['pagefind', '--site', OUT]);
   if (p.status !== 0) throw new Error('pagefind failed:\n' + p.stdout + p.stderr);
   if (!fs.existsSync(`${OUT}/episode/0099/index.html`)) throw new Error('canary page was not rendered; test is not meaningful');
+  if (!fs.existsSync(`${OUT}/rama/99/index.html`)) throw new Error('collection canary page was not rendered; test is not meaningful');
   const { RELEASE_GATE_NOW_OVERRIDE, ...checkEnv } = env;
   const c = run('node', ['scripts/check-leakage.mjs', OUT], checkEnv);
   const out = c.stdout + c.stderr;
-  ok = c.status === 1 && out.includes('episode 99') && out.includes('pagefind');
+  ok = c.status === 1 && out.includes('episode 99') && out.includes('piece RAM-0099') && out.includes('rama piece 99')
+    && out.includes('pagefind');
   console.log(out.split('\n').slice(0, 14).join('\n'));
   console.log(ok ? 'leakage-canary-test: PASS (check correctly failed on the future canary, incl. search index)'
     : 'leakage-canary-test: FAIL (check did not catch the canary)');

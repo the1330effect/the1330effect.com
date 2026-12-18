@@ -3,7 +3,8 @@
 //
 // An item is public only if ALL of the following hold:
 //   1. env PUBLIC_RELEASE_GATE_OPEN === "true"
-//   2. its release instant (release_date at 07:00 IST for episodes, 09:00 IST for weekly)
+//   2. its release instant (release_date at 07:00 IST for episodes, 09:00 IST for weekly,
+//      18:00 IST for collection pieces: Dharma, Convergence, Rama, Bhagavata, Arul)
 //      is <= now, and release_date <= today's date in Asia/Kolkata
 //   3. now >= launch (2027-01-01 07:00 IST) - waived only for STAGING=true builds, which use TEST fixtures
 // Otherwise the item is omitted from every page, the RSS feed, the sitemap and the search index.
@@ -14,6 +15,9 @@ export const LAUNCH_ISO = '2027-01-01T07:00:00+05:30';
 export const LAUNCH_MS = Date.parse(LAUNCH_ISO);
 export const DAILY_RELEASE_TIME = '07:00';
 export const WEEKLY_RELEASE_TIME = '09:00';
+export const COLLECTION_RELEASE_TIME = '18:00';
+// Collection slug (folder under <content>/collections/) -> stream id. The Kural lives in episodes/.
+export const COLLECTION_IDS = { dharma: 'DHA', convergence: 'CON', rama: 'RAM', bhagavata: 'BHA', arul: 'ARU' };
 export const TOTAL_KURALS = 1330;
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -62,6 +66,7 @@ export function getContext({ honourOverride = true } = {}) {
     contentRoot,
     episodesDir: path.join(contentRoot, 'episodes'),
     weeklyDir: path.join(contentRoot, 'weekly'),
+    collectionsDir: path.join(contentRoot, 'collections'),
     assetsDir: path.join(contentRoot, 'assets'),
   };
 }
@@ -134,6 +139,48 @@ export function validateWeekly(w, file) {
   return w;
 }
 
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export function validatePiece(p, file, slug) {
+  if (!p || typeof p !== 'object') fail(file, 'not an object');
+  if (COLLECTION_IDS[slug] === undefined) fail(file, `unknown collection folder "${slug}"`);
+  if (p.slug !== slug) fail(file, `slug must be "${slug}" (its folder)`);
+  if (p.collection !== COLLECTION_IDS[slug]) fail(file, `collection must be ${COLLECTION_IDS[slug]}`);
+  if (!isInt(p.sequence, 1, 1000)) fail(file, 'sequence must be an integer 1..1000');
+  if (p.episode_uid !== `${p.collection}-${String(p.sequence).padStart(4, '0')}`) fail(file, 'episode_uid must be <collection>-<sequence:04d>');
+  if (!validDate(p.release_date)) fail(file, 'release_date must be YYYY-MM-DD');
+  // Never earlier than the collection release time, whatever the record says.
+  if (!TIME_RE.test(p.release_time_ist ?? '') || p.release_time_ist < COLLECTION_RELEASE_TIME) {
+    fail(file, `release_time_ist must be HH:MM, not earlier than ${COLLECTION_RELEASE_TIME}`);
+  }
+  for (const k of ['collection_name', 'theme', 'one_principle', 'one_practice', 'one_takeaway', 'attribution']) {
+    if (!isStr(p[k])) fail(file, `${k} must be a non-empty string`);
+  }
+  for (const k of ['original_context', 'traditional_interpretation', 'editorial_application', 'analogy_limits']) {
+    if (typeof p[k] !== 'string') fail(file, `${k} must be a string`);
+  }
+  if (!Array.isArray(p.passages) || p.passages.length < 1) fail(file, 'passages must be a non-empty array (the original text comes first)');
+  for (const x of p.passages) {
+    if (!x || !isStr(x.reference) || !isStr(x.original_language)) fail(file, 'each passage needs reference and original_language');
+    if (!Array.isArray(x.original_text) || x.original_text.length < 1 || !x.original_text.every(isStr)) {
+      fail(file, 'each passage needs original_text: non-empty strings');
+    }
+  }
+  if (!Array.isArray(p.source_attributions) || !p.source_attributions.every(isStr) || p.source_attributions.length < 1) {
+    fail(file, 'source_attributions must name the source of every quoted text');
+  }
+  return p;
+}
+
+function readCollections(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .flatMap((d) => readJsonDir(path.join(dir, d.name))
+      .map((x) => ({ ...x, data: validatePiece(x.data, x.file, d.name) })));
+}
+
 function assertUnique(items, key, label) {
   const seen = new Map();
   for (const { file, data } of items) {
@@ -150,7 +197,9 @@ export function loadAllContent(ctx) {
   assertUnique(episodes, 'episode_id', 'episode_id');
   assertUnique(episodes, 'kural_id', 'kural_id');
   assertUnique(weekly, 'week_no', 'week_no');
-  return { episodes: episodes.map((x) => x.data), weekly: weekly.map((x) => x.data) };
+  const pieces = readCollections(ctx.collectionsDir);
+  assertUnique(pieces, 'episode_uid', 'collection piece');
+  return { episodes: episodes.map((x) => x.data), weekly: weekly.map((x) => x.data), pieces: pieces.map((x) => x.data) };
 }
 
 /** Only what may be public right now. Newest first. */
@@ -164,9 +213,14 @@ export function loadReleased(ctx) {
     .filter((w) => isReleased(w.release_date, WEEKLY_RELEASE_TIME, ctx))
     .map((w) => ({ ...w, episode_ids: w.episode_ids.filter((id) => releasedIds.has(id)) }))
     .sort((a, b) => b.week_no - a.week_no);
+  const pieces = all.pieces
+    .filter((p) => isReleased(p.release_date, p.release_time_ist, ctx))
+    .sort((a, b) => (b.release_date.localeCompare(a.release_date)) || a.episode_uid.localeCompare(b.episode_uid));
+  const releasedUids = new Set(pieces.map((p) => p.episode_uid));
   const unreleased = {
     episodes: all.episodes.filter((e) => !releasedIds.has(e.episode_id)),
     weekly: all.weekly.filter((w) => !weekly.some((x) => x.week_no === w.week_no)),
+    pieces: all.pieces.filter((p) => !releasedUids.has(p.episode_uid)),
   };
-  return { episodes, weekly, unreleased };
+  return { episodes, weekly, pieces, unreleased };
 }

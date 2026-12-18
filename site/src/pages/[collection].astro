@@ -1,39 +1,61 @@
 ---
 import Base from '../layouts/Base.astro';
 import { COLLECTIONS, PREPARATION_STEPS, SITE } from '../config';
+import { piecesOf, pieceUrl, formatDate } from '../lib/site';
 export function getStaticPaths() {
   return COLLECTIONS.filter((c) => !c.live).map((c) => ({ params: { collection: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
 const others = COLLECTIONS.filter((x) => x.id !== c.id);
+// Only pieces past their release instant (lib/release.mjs); newest first. None means the collection is still in preparation.
+const released = piecesOf(c.slug);
+const open = released.length > 0;
 ---
-<Base title={c.name} description={`${c.name}: ${c.lens} A future collection of ${SITE.library}, in preparation.`}>
-  <p class="kicker">{SITE.library} · in preparation</p>
+<Base title={c.name} description={open ? `${c.name}: ${c.lens} Part of ${SITE.library}.` : `${c.name}: ${c.lens} A future collection of ${SITE.library}, in preparation.`}>
+  <p class="kicker">{SITE.library} · {open ? 'weekly' : 'in preparation'}</p>
   <section class="split" style={`--accent:${c.accent}; align-items:center`}>
     <div class="stream-hero">
       <h1 style="margin-top:0">{c.name}</h1>
       <p class="lede">{c.lens}</p>
       <p>{c.about}</p>
-      <p class="muted">Source: <b style="color:var(--charcoal)">{c.source}</b>{c.sourceNative && <span> (<span lang="ta">{c.sourceNative}</span>)</span>} · {c.cadence} · {c.hoped}</p>
+      <p class="muted">Source: <b style="color:var(--charcoal)">{c.source}</b>{c.sourceNative && <span> (<span lang="ta">{c.sourceNative}</span>)</span>}{!open && <> · {c.cadence} · {c.hoped}</>}</p>
     </div>
     <img class="illo" src={`/illustrations/${c.illustration}.svg`} alt="" width="480" height="320" />
   </section>
 
-  <p class="empty" style="margin-top:2rem">
-    Nothing has been published in this collection yet. This page will fill in once the collection opens. Until then, the
-    <a href="/kural/">daily Kural</a> continues every morning.
-  </p>
+  {open ? (
+    <section class="section">
+      <h2>Published so far</h2>
+      <ul class="card-list">
+        {released.map((p) => (
+          <li class="card" data-piece-uid={p.episode_uid} data-release-date={p.release_date}>
+            <p class="kicker kicker--plain">Week {p.sequence}</p>
+            <h3><a href={pieceUrl(p)}>{p.theme}</a></h3>
+            <p class="muted"><time datetime={p.release_date}>{formatDate(p.release_date)}</time> · {p.passages.find((x) => x.primary)?.reference ?? p.passages[0].reference}</p>
+            <p class="take">{p.one_takeaway}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : (
+    <p class="empty" style="margin-top:2rem">
+      Nothing has been published in this collection yet. This page will fill in once the collection opens. Until then, the
+      <a href="/kural/">daily Kural</a> continues every morning.
+    </p>
+  )}
 
   <section class="section split split--even">
     <div>
-      <h2 style="margin-top:0">How each piece will be shaped</h2>
+      <h2 style="margin-top:0">How each piece {open ? 'is' : 'will be'} shaped</h2>
       <ol class="format">{c.format.map((f) => <li>{f}</li>)}</ol>
       <p class="muted" style="margin-top:1rem">The original text, in its own language and script, always comes first. A spiritual text stays spiritual; we will not turn it into business advice, and we will not ask you to adopt any belief.</p>
     </div>
-    <div>
-      <h2 style="margin-top:0">Before it opens</h2>
-      <ul class="checklist">{PREPARATION_STEPS.map((s) => <li>{s}</li>)}</ul>
-    </div>
+    {!open && (
+      <div>
+        <h2 style="margin-top:0">Before it opens</h2>
+        <ul class="checklist">{PREPARATION_STEPS.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    )}
   </section>
 
   <section class="section">
