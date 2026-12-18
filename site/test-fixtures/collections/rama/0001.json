@@ -1,0 +1,26 @@
+{
+  "collection": "RAM",
+  "slug": "rama",
+  "collection_name": "The Rama Effect",
+  "episode_uid": "RAM-0001",
+  "sequence": 1,
+  "release_date": "2026-11-04",
+  "release_time_ist": "18:00",
+  "theme": "TEST collection piece theme (staging only)",
+  "passages": [
+    {"passage_id": "test:fixture:1", "reference": "TEST reference 1.1 (placeholder)", "original_text": ["[TEST] परीक्षा पङ्क्तिः — इदं मूलं न", "[TEST] placeholder line two — not a verse"], "original_language": "sa", "script": "Deva", "transliteration": null, "primary": true}
+  ],
+  "comparison": null,
+  "original_context": "TEST setting paragraph for the staging build. Not a summary of any real text.",
+  "traditional_interpretation": "TEST tradition paragraph for the staging build.",
+  "editorial_application": "TEST interpretation paragraph for the staging build.",
+  "analogy_limits": "TEST limits paragraph for the staging build.",
+  "one_principle": "TEST collection principle text.",
+  "one_practice": "TEST collection practice text.",
+  "one_takeaway": "TEST collection takeaway text.",
+  "concepts": [],
+  "source_attributions": ["TEST fixture. Placeholder only; not a real source."],
+  "attribution": "TEST fixture. Placeholder only; not a real text.",
+  "content_version": 1,
+  "copyright": "TEST copyright line"
+}

@@ -1,0 +1,78 @@
+---
+// One released collection piece. Built only for pieces past their release instant (lib/release.mjs): an
+// unreleased piece has no page, and check-leakage fails the build if one appears.
+import Base from '../../layouts/Base.astro';
+import { COLLECTIONS, copyrightLine } from '../../config';
+import { pieces, piecesOf, pieceUrl, formatDate, type Piece } from '../../lib/site';
+export function getStaticPaths() {
+  return pieces.map((p) => ({ params: { collection: p.slug, seq: String(p.sequence) }, props: { p } }));
+}
+const { p } = Astro.props as { p: Piece };
+const c = COLLECTIONS.find((x) => x.id === p.collection)!;
+const sorted = [...piecesOf(p.slug)].sort((a, b) => a.sequence - b.sequence);
+const i = sorted.findIndex((x) => x.episode_uid === p.episode_uid);
+const prev = i > 0 ? sorted[i - 1] : undefined;
+const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : undefined;
+const langOf = (l: string) => ({ sa: 'sa', ta: 'ta' } as Record<string, string>)[l] ?? l;
+---
+<Base title={`${p.theme} · ${c.name}`} ogType="article" publishedDate={p.release_date} publishedTime={p.release_time_ist}
+      description={`${c.name}, week ${p.sequence}: ${p.one_takeaway}`}>
+  <article data-pagefind-body data-piece-uid={p.episode_uid} data-release-date={p.release_date} style={`--accent:${c.accent}`}>
+    <header class="ep-head">
+      <p class="kicker">{c.name} · Week {p.sequence}</p>
+      <h1>{p.theme}</h1>
+      <p class="muted"><time datetime={p.release_date}>{formatDate(p.release_date)}</time> · {c.source}</p>
+    </header>
+
+    <div class="prose">
+      {p.passages.map((x) => (
+        <figure class="verse-panel">
+          <blockquote lang={langOf(x.original_language)}>
+            {x.original_text.map((line) => <p>{line}</p>)}
+          </blockquote>
+          {x.transliteration && x.transliteration.length > 0 && (
+            <p class="muted" lang={`${langOf(x.original_language)}-Latn`}>{x.transliteration.join(' / ')}</p>
+          )}
+          <figcaption>{x.reference}</figcaption>
+        </figure>
+      ))}
+
+      {p.comparison && (
+        <section>
+          <h2>The question</h2>
+          <p>{p.comparison.question}</p>
+          <h2>What they share</h2>
+          <p>{p.comparison.commonality}</p>
+          {p.comparison.differences.length > 0 && (<><h2>How they differ</h2><ul>{p.comparison.differences.map((d) => <li>{d}</li>)}</ul></>)}
+        </section>
+      )}
+
+      {p.original_context && (<><h2>The setting</h2><p>{p.original_context}</p></>)}
+      {p.traditional_interpretation && (<><h2>In the tradition</h2><p>{p.traditional_interpretation}</p></>)}
+      {p.editorial_application && (<><h2>Today <span class="muted">· our interpretation</span></h2><p>{p.editorial_application}</p></>)}
+      {p.analogy_limits && (<><h2>Where the reading stops</h2><p>{p.analogy_limits}</p></>)}
+    </div>
+
+    <div class="ep-cards">
+      <section class="ep-card"><h2>One principle</h2><p>{p.one_principle}</p></section>
+      <section class="ep-card ep-card--practice"><h2>One practice</h2><p>{p.one_practice}</p></section>
+    </div>
+
+    <section class="prose">
+      <h2 class="sr-only">A line to carry</h2>
+      <blockquote class="takeaway-quote"><p>{p.one_takeaway}</p></blockquote>
+    </section>
+
+    <section class="prose muted">
+      <p>{p.attribution}</p>
+      <ul>{p.source_attributions.map((s) => <li>{s}</li>)}</ul>
+      <p>{p.copyright ?? copyrightLine(Number(p.release_date.slice(0, 4)))}</p>
+    </section>
+
+    <nav class="ep-nav" aria-label={`More from ${c.name}`}>
+      {prev && <a class="prev" href={pieceUrl(prev)}><span>← Previous</span><b>{prev.theme}</b></a>}
+      {next && <a class="next" href={pieceUrl(next)}><span>Next →</span><b>{next.theme}</b></a>}
+    </nav>
+  </article>
+  <p><a href={`/${c.slug}/`}>All of {c.name}</a></p>
+</Base>

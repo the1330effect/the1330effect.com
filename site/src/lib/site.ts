@@ -29,11 +29,49 @@ export interface Weekly {
   episode_ids: number[];
 }
 
+export interface PiecePassage {
+  passage_id: string;
+  reference: string;
+  original_text: string[];
+  original_language: string;
+  script?: string;
+  transliteration?: string[] | null;
+  primary?: boolean;
+}
+
+/** A released collection piece (Dharma, Convergence, Rama, Bhagavata, Arul), written by `factory collection-release`. */
+export interface Piece {
+  collection: 'DHA' | 'CON' | 'RAM' | 'BHA' | 'ARU';
+  slug: string;
+  collection_name: string;
+  episode_uid: string;
+  sequence: number;
+  release_date: string;
+  release_time_ist: string;
+  theme: string;
+  passages: PiecePassage[];
+  comparison?: { question: string; commonality: string; differences: string[]; link_kind?: string } | null;
+  original_context: string;
+  traditional_interpretation: string;
+  editorial_application: string;
+  analogy_limits: string;
+  one_principle: string;
+  one_practice: string;
+  one_takeaway: string;
+  concepts?: string[];
+  source_attributions: string[];
+  attribution: string;
+  copyright?: string;
+}
+
 export const ctx = getContext();
 const released = loadReleased(ctx);
 
 export const episodes: Episode[] = released.episodes;
 export const weeklies: Weekly[] = released.weekly;
+export const pieces: Piece[] = released.pieces;
+export const piecesOf = (slug: string) => pieces.filter((p) => p.slug === slug);
+export const pieceUrl = (p: Pick<Piece, 'slug' | 'sequence'>) => `/${p.slug}/${p.sequence}/`;
 export const releasedCount = episodes.length;
 export { TOTAL_KURALS, LAUNCH_ISO };
 
