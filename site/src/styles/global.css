@@ -298,6 +298,8 @@ th { font-weight: 700; color: var(--ink-soft); font-size: 0.92rem; }
 .foot-mark__word .n { background-image: linear-gradient(180deg, #AC543947, #AC543917); margin-right: 0.04em; }
 .foot-mark__word .e { background-image: linear-gradient(180deg, #344B5C33, #344B5C0F); }
 .site-footer .foot-base { margin-top: clamp(1rem, 2cqi, 1.75rem); }
+/* closing disclaimer: what the site is made of, and that it can be wrong */
+.foot-disclaimer { margin: 1rem auto 0; text-align: center; font-size: 0.85rem; color: var(--ink-soft); }
 @media (max-width: 40rem) {
   .foot-mark__eyebrow { flex-wrap: wrap; gap: 0.4rem 0.7rem; letter-spacing: 0.14em; }
   .foot-mark__rule { display: none; }
