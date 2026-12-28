@@ -47,6 +47,8 @@ const footerNav = [
   { href: '/contact/', label: 'Contact' },
   { href: '/rss.xml', label: 'RSS' },
 ];
+// Pages of the weekly collections quote other works, so their footer must not credit the verses to Thiruvalluvar.
+const isWeeklyCollection = COLLECTIONS.some((c) => !c.live && pathname.startsWith(`/${c.slug}/`));
 const isCurrent = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href));
 ---
 <!doctype html>
@@ -116,7 +118,10 @@ const isCurrent = (href: string) => pathname === href || (href !== '/' && pathna
           <a class="footer-brand" href="/"><img src="/brand/mark-96.png" alt="" width="40" height="40" /><span>{SITE.name}</span></a>
           <p class="signature">{SITE.signature}</p>
           <p class="fine">
-            The verses are Thiruvalluvar's; we claim no ownership of them. Each episode is drafted with AI assistance,
+            {isWeeklyCollection
+              ? 'Original text: public-domain source named on this page. We claim no ownership of it.'
+              : "The verses are Thiruvalluvar's; we claim no ownership of them."}{' '}
+            Each episode is drafted with AI assistance,
             then read, checked and approved by the curator, {SITE.curator}, before it is published. It is not presented
             as the curator's sole authorship.
           </p>
