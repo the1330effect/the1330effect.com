@@ -107,7 +107,7 @@ const honest = [
     <div>
       <p class="kicker">The 1330 Library</p>
       <h2 style="margin-top:0.4rem">One library, with room to grow</h2>
-      <p class="muted">The Kural comes first, every day. Other collections are being prepared slowly and carefully, and will appear only when their sources and reviewers are in place.</p>
+      <p class="muted">The Kural comes first, every day. Five weekly collections are planned to join it from March 2027, each opening only when its text has been checked and its pieces approved.</p>
       <a class="link-arrow" href="/library/">Visit the library</a>
     </div>
     <ul class="collections">
@@ -115,7 +115,7 @@ const honest = [
         <li class="collection" style={`--accent:${c.accent}`}>
           <h3><span class="dot" aria-hidden="true"></span><a href={`/${c.slug}/`}>{c.name}</a></h3>
           <p>{c.source}</p>
-          <span class={`status ${c.live || piecesOf(c.slug).length ? 'status--live' : 'status--soon'}`}>{c.live ? 'Daily' : (piecesOf(c.slug).length ? 'Weekly' : 'In preparation')}</span>
+          <span class={`status ${c.live || piecesOf(c.slug).length ? 'status--live' : 'status--soon'}`}>{c.live ? 'Daily' : (piecesOf(c.slug).length ? 'Weekly' : c.hoped)}</span>
         </li>
       ))}
     </ul>
