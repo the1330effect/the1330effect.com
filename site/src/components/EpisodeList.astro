@@ -1,9 +1,8 @@
 ---
 import type { Episode } from '../lib/site';
 import EpisodeCard from './EpisodeCard.astro';
-import { SITE } from '../config';
 interface Props { episodes: Episode[]; emptyText?: string }
-const { episodes, emptyText = `No episodes released yet. The first Daily Effect arrives ${SITE.launchLabel}.` } = Astro.props;
+const { episodes, emptyText = 'New episodes appear here every morning at 07:00 IST.' } = Astro.props;
 ---
 {episodes.length > 0
   ? <ul class="card-list">{episodes.map((e) => <EpisodeCard episode={e} />)}</ul>

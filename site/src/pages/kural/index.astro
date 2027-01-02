@@ -19,7 +19,7 @@ const byKural = [...episodes].sort((a, b) => a.kural_id - b.kural_id);
   <h2>Kural index</h2>
   <p class="prose muted">Episodes follow a curated order, not the book's. This index lists the published couplets by number: {byKural.length} of {TOTAL_KURALS} so far.</p>
   {byKural.length === 0 ? (
-    <p class="empty">No couplets have been published yet. The first Daily Effect arrives {SITE.launchLabel}.</p>
+    <p class="empty">New episodes appear here every morning at 07:00 IST.</p>
   ) : (
     <div class="table-scroll" role="region" aria-label="Kural index" tabindex="0">
     <table>

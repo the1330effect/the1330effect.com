@@ -1,0 +1,25 @@
+---
+// The invitation to come back each day: shown at the end of every episode, on the home page and on Subscribe.
+import { SUBSCRIBE_LINKS } from '../config';
+import { googleCalendarUrl } from '../lib/reminder';
+interface Props { heading?: string; text?: string; readToday?: boolean }
+const {
+  heading = 'Come back tomorrow for the next one',
+  text = 'A new couplet is here every morning at 07:00 India time. Set a daily reminder; it takes about three minutes to read.',
+  readToday = false,
+} = Astro.props;
+const linkedin = SUBSCRIBE_LINKS.linkedin.trim();
+---
+<section class="subscribe-note" data-pagefind-ignore>
+  <img class="illo" src="/illustrations/sunrise.svg" alt="" width="480" height="320" loading="lazy" />
+  <div>
+    <h2>{heading}</h2>
+    <p>{text}</p>
+    <div class="cta-row">
+      {readToday && <a class="btn" href="/today/">Read today's Effect</a>}
+      <a class={readToday ? 'btn btn--ghost' : 'btn'} href={googleCalendarUrl} rel="noopener">Remind me: Google Calendar</a>
+      <a class="btn btn--ghost" href="/daily-effect.ics">Apple or Outlook</a>
+      {linkedin && <a class="btn btn--ghost" href={linkedin} rel="noopener">Follow on LinkedIn</a>}
+    </div>
+  </div>
+</section>

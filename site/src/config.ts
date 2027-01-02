@@ -15,7 +15,7 @@ export const SITE = {
   curator: 'R Koushik',
   // Public contact: the hello@ alias only. Never put a personal address here.
   contactEmail: 'hello@the1330effect.com',
-  launchLabel: '1 January 2027, 07:00 IST',
+  since: '1 January 2027',
   // Copyright in everything the project originates (editorial text, design, posters, site, feeds).
   // Thiruvalluvar's verses are public domain and are never claimed.
   copyrightHolders: 'Bhargavi Gopalan, Ojas Koushik and R Koushik',
@@ -71,7 +71,7 @@ export interface Collection {
 export const COLLECTIONS: Collection[] = [
   { id: 'KUR', name: 'The Kural Effect', slug: 'kural', source: 'Thirukkural', sourceNative: 'திருக்குறள்',
     lens: 'Living wisely at work, at home and in the community.', accent: '#AC5439', cadence: 'Every morning, 07:00 IST',
-    hoped: 'From 1 January 2027', live: true, illustration: 'lamp',
+    hoped: 'Since 1 January 2027', live: true, illustration: 'lamp',
     format: ['The couplet', 'Its plain meaning', "Today's situation", 'One practice'],
     about: 'All 1,330 couplets of the Thirukkural, one a day, each exactly once. The flagship of The 1330 Effect.' },
   { id: 'CON', name: 'The Convergence Effect', slug: 'convergence', source: 'Several verified sources, side by side',
