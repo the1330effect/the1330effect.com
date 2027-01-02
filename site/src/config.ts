@@ -50,8 +50,8 @@ export const CALENDAR_THEMES = [
 
 // v2.0 collections (spec section 13). Mirrors the factory's streams/STREAM_REGISTRY.json.
 // `live` is true only for the flagship. Supplemental collections are shown as "in preparation"
-// with no entries: nothing is published from them until a verified edition, rights, a qualified
-// reviewer and the owner's approval are all in place.
+// with no entries: nothing is published from them until a verified edition, rights and the
+// curator's approval are all in place. Dates in `hoped` are plans (weekly pieces go out at 18:00 IST).
 export interface Collection {
   id: 'KUR' | 'CON' | 'DHA' | 'RAM' | 'BHA' | 'ARU';
   name: string;
@@ -75,38 +75,38 @@ export const COLLECTIONS: Collection[] = [
     format: ['The couplet', 'Its plain meaning', "Today's situation", 'One practice'],
     about: 'All 1,330 couplets of the Thirukkural, one a day, each exactly once. The flagship of The 1330 Effect.' },
   { id: 'CON', name: 'The Convergence Effect', slug: 'convergence', source: 'Several verified sources, side by side',
-    lens: 'Where traditions meet, and where they differ.', accent: '#252821', cadence: 'An occasional feature in the Sunday letter',
-    hoped: 'Not before a second collection is ready', live: false, illustration: 'bridge',
+    lens: 'Where traditions meet, and where they differ.', accent: '#252821', cadence: 'Sundays, 18:00 IST',
+    hoped: 'Planned from 14 March 2027', live: false, illustration: 'bridge',
     format: ['A question', 'Two or more exact sources', 'What they share, and how they differ', 'One practical insight'],
     about: 'A careful comparison of passages from different works. Differences are stated plainly; nothing is presented as the same teaching unless it is.' },
   { id: 'DHA', name: 'The Dharma Effect', slug: 'dharma', source: 'Mahabharata',
-    lens: 'Choices, competing duties, ethics and strategy.', accent: '#344B5C', cadence: 'Weekly feature, once ready',
-    hoped: 'Hoped for mid-2027', live: false, illustration: 'scales',
+    lens: 'Choices, competing duties, ethics and strategy.', accent: '#344B5C', cadence: 'Tuesdays, 18:00 IST',
+    hoped: 'Planned from 2 March 2027', live: false, illustration: 'scales',
     format: ['The situation', 'The duties in tension', 'The alternatives and their consequences', 'One decision practice'],
     about: 'Selected passages and dialogues from the Mahabharata, read for the hard choices they put in front of us.' },
   { id: 'RAM', name: 'The Rama Effect', slug: 'rama', source: 'Valmiki Ramayana',
-    lens: 'Responsibility, leadership, trust and resilience.', accent: '#AD955D', cadence: 'Weekly feature, once ready',
-    hoped: 'Hoped for late 2027', live: false, illustration: 'path',
+    lens: 'Responsibility, leadership, trust and resilience.', accent: '#AD955D', cadence: 'Wednesdays, 18:00 IST',
+    hoped: 'Planned from 17 March 2027', live: false, illustration: 'path',
     format: ['The event', 'Responsibility and context', 'A leadership reflection', 'One practice'],
     about: "Moments from Valmiki's Ramayana. Other retellings, such as Kamban's, would be named and kept separate." },
   { id: 'BHA', name: 'The Bhagavata Effect', slug: 'bhagavata', source: 'Srimad Bhagavatam',
-    lens: 'Devotion, inner growth, learning and humility.', accent: '#607E73', cadence: 'Weekly feature, once ready',
-    hoped: 'Hoped for late 2027', live: false, illustration: 'lotus',
+    lens: 'Devotion, inner growth, learning and humility.', accent: '#607E73', cadence: 'Thursdays, 18:00 IST',
+    hoped: 'Planned from 1 April 2027', live: false, illustration: 'lotus',
     format: ['The passage or story', 'Its devotional or philosophical context', 'A reflection', 'One practice'],
     about: 'Passages and stories from the Bhagavatam, with their devotional meaning kept intact.' },
   { id: 'ARU', name: 'The Arul Effect', slug: 'arul', source: 'Nalayira Divya Prabandham', sourceNative: 'நாலாயிர திவ்வியப் பிரபந்தம்',
-    lens: 'Devotion, grace, service, belonging and meaning.', accent: '#84647F', cadence: 'Weekly feature, once ready',
-    hoped: 'Hoped for 2028', live: false, illustration: 'sunrise',
+    lens: 'Devotion, grace, service, belonging and meaning.', accent: '#84647F', cadence: 'Saturdays, 18:00 IST',
+    hoped: 'Planned from 17 April 2027', live: false, illustration: 'sunrise',
     format: ['The pasuram', 'Its meaning in the tradition', 'A reflection', 'One practice'],
     about: 'Pasurams of the Alvars, read with care for the tradition they belong to.' },
 ];
 
 export const PREPARATION_STEPS = [
-  'Choose a recognised edition of the original text, with advice from people who know it well.',
-  'Confirm the rights to quote it, and record where the text came from.',
-  'Check the text against an independent copy, passage by passage.',
-  'Have a qualified reader of the tradition review the source and the first five pieces.',
-  "Get the curator's approval to begin. The daily Kural always comes first.",
+  'Choose a recognised, public-domain edition of the original text.',
+  'Record where the text came from, and confirm it is free to quote.',
+  'Check the text against independent public-domain printings, passage by passage.',
+  'Have the curator read and approve every piece at least 30 days before it is published.',
+  "Open only when the curator says so. The daily Kural always comes first.",
 ];
 
 /** e.g. "© 2026–2027 Bhargavi Gopalan, Ojas Koushik and R Koushik. All rights reserved." */
