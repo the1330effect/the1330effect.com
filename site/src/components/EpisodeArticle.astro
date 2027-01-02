@@ -2,6 +2,7 @@
 import type { Episode } from '../lib/site';
 import { chapterUrl, episodeUrl, episodes, formatDate, pad, posterUrl, themeUrl } from '../lib/site';
 import { SITE, copyrightLine } from '../config';
+import DailyReturn from './DailyReturn.astro';
 interface Props { episode: Episode }
 const { episode: e } = Astro.props;
 const poster = posterUrl(e);
@@ -68,6 +69,10 @@ const attrAfter = attrMatch ? `)${attrMatch[3]}` : '';
       <button class="copy-link" type="button" data-url={episodeUrl(e)}>Copy link</button>
     </aside>
   </div>
+
+  {next
+    ? <DailyReturn readToday heading="Read today's couplet next" text="This is an earlier episode. A new one is here every morning at 07:00 India time." />
+    : <DailyReturn />}
 
   <nav class="ep-nav" aria-label="More episodes">
     {prev && <a class="prev" href={episodeUrl(prev)}><span>← Previous</span><b>{prev.headline}</b></a>}

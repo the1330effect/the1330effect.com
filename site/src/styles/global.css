@@ -138,8 +138,16 @@ th { font-weight: 700; color: var(--ink-soft); font-size: 0.92rem; }
 .home-hero__art { justify-self: center; width: min(100%, 26rem); }
 .home-hero__art figcaption { text-align: center; font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.4rem; }
 @media (max-width: 56rem) { .home-hero__art { order: -1; width: min(70%, 18rem); } }
-.launch-line { margin: 1.4rem 0 0; padding: 0.9rem 1.1rem; background: var(--ivory); border-radius: var(--radius); max-width: 34rem; font-size: 1.02rem; }
-.launch-line strong { color: var(--charcoal); }
+/* today's couplet, beside the home page heading */
+.today-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: var(--radius); padding: clamp(1.3rem, 4vw, 1.9rem); }
+.today-card:hover { border-color: #cdbfa6; border-top-color: var(--gold); box-shadow: 0 8px 22px #2528210f; }
+.today-card h2 { margin: 0.5rem 0 0.9rem; font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.25; }
+.today-card h2 a { color: var(--charcoal); text-decoration: none; }
+.today-card h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.today-card blockquote { margin: 0; padding: 0.9rem 1.1rem; background: var(--ivory); border-radius: 10px; }
+.today-card blockquote p { margin: 0; padding-left: 1.5em; text-indent: -1.5em; font-size: 0.98rem; line-height: 1.7; } /* a wrapped line stays visibly one line of the couplet */
+.today-card__practice { margin: 1rem 0 0; color: var(--ink-soft); }
+.today-card__practice b { display: block; color: var(--terracotta-text); }
 
 .morning { list-style: none; margin: 0; padding: 0; max-width: 40rem; }
 .morning li { position: relative; padding: 0 0 1.6rem 2.4rem; border-left: 1px solid var(--line); margin-left: 0.6rem; }
@@ -179,10 +187,10 @@ th { font-weight: 700; color: var(--ink-soft); font-size: 0.92rem; }
 .honest span { color: var(--ink-soft); }
 
 .subscribe-note { margin-top: clamp(3.5rem, 8vw, 5rem); padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--ivory); border-radius: calc(var(--radius) * 1.5); display: grid; gap: 1rem 2rem; align-items: center; }
-@media (min-width: 52rem) { .subscribe-note { grid-template-columns: auto 1fr auto; } }
+@media (min-width: 52rem) { .subscribe-note { grid-template-columns: auto 1fr; } }
 .subscribe-note h2 { margin: 0 0 0.3rem; font-size: clamp(1.35rem, 3vw, 1.7rem); }
 .subscribe-note p { margin: 0; color: var(--ink-soft); }
-.subscribe-note .cta-row { margin: 0; }
+.subscribe-note .cta-row { margin: 1.1rem 0 0; }
 .subscribe-note .illo { max-width: 7.5rem; }
 
 /* ---------- collections (v2.0 library) ---------- */
@@ -288,6 +296,7 @@ th { font-weight: 700; color: var(--ink-soft); font-size: 0.92rem; }
 .foot-mark__dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--terracotta); box-shadow: 0 0 0 4px #AC543926; }
 .foot-mark__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; text-align: center; }
 .site-footer .foot-mark__cta .btn, .site-footer .foot-mark__cta .btn:hover { color: var(--ivory); text-decoration: none; }
+.foot-mark__more { font-weight: 700; }
 .foot-mark__cta h2 { margin: 0; font-size: clamp(1.1rem, 2.4vw, 1.35rem); font-weight: 700; color: var(--indigo); }
 .foot-mark__word {
   margin: clamp(1.5rem, 4cqi, 3rem) 0 0; padding: 0 2cqi; text-align: center; white-space: nowrap; user-select: none;

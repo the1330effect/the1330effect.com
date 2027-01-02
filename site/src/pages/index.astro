@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import EpisodeList from '../components/EpisodeList.astro';
-import { SITE, SUBSCRIBE_LINKS, CALENDAR_THEMES, COLLECTIONS } from '../config';
-import { episodes, releasedCount, TOTAL_KURALS, LAUNCH_ISO, ctx, piecesOf } from '../lib/site';
-const latest = episodes.slice(0, 6);
-const launched = ctx.launched;
-const substack = SUBSCRIBE_LINKS.substack.trim();
+import DailyReturn from '../components/DailyReturn.astro';
+import { SITE, CALENDAR_THEMES, COLLECTIONS } from '../config';
+import { episodes, episodeUrl, formatDate, releasedCount, TOTAL_KURALS, piecesOf } from '../lib/site';
+// The newest episode is shown in full view at the top; the list below starts with the one before it.
+const today = episodes[0];
+const latest = episodes.slice(1, 7);
 const morning = [
   { t: 'The couplet', d: 'Two lines in Tamil, exactly as Thiruvalluvar wrote them, with the chapter they belong to.' },
   { t: 'What it says', d: 'The plain meaning in clear English, kept separate from our interpretation.' },
@@ -23,33 +24,35 @@ const honest = [
 <Base>
   <section class="home-hero">
     <div>
-      <p class="kicker">{launched ? `${SITE.daily} · ${releasedCount} of ${TOTAL_KURALS} so far` : 'A daily reading from the Thirukkural'}</p>
+      <p class="kicker">{SITE.daily} · {releasedCount} of {TOTAL_KURALS} so far</p>
       <h1>One couplet a day, and <em>one small thing</em> to do with it.</h1>
       <p class="lede">
         The Thirukkural is 1,330 short couplets on how to live and work well, traditionally attributed to Thiruvalluvar.
         Each morning we take one, explain it plainly, and offer a single practice for the day. It takes about three minutes to read.
       </p>
-      {!launched && (
-        <p class="launch-line" data-launch={LAUNCH_ISO}>
-          The first one arrives on <strong>Friday, 1 January 2027</strong>, at 7 in the morning, India time<span class="days-left"></span>.
-        </p>
-      )}
       <div class="cta-row">
-        {launched
-          ? <a class="btn" href="/today/">Read today's Effect</a>
-          : (substack ? <a class="btn" href={substack} rel="noopener">Subscribe free on Substack</a> : <a class="btn" href="/subscribe/">How to subscribe</a>)}
-        <a class="btn btn--ghost" href="#morning">What a morning looks like</a>
+        <a class="btn" href="/today/">Read today's Effect</a>
+        <a class="btn btn--ghost" href="/subscribe/">Get a daily reminder</a>
       </div>
     </div>
-    <figure class="home-hero__art">
-      <img class="illo" src="/illustrations/lamp.svg" alt="" width="480" height="320" />
-      <figcaption>A small lamp, lit each morning.</figcaption>
-    </figure>
+    {today ? (
+      <article class="today-card" data-episode-id={today.episode_id} data-release-date={today.release_date}>
+        <p class="kicker"><time datetime={today.release_date}>{formatDate(today.release_date)}</time></p>
+        <h2><a href={episodeUrl(today)}>{today.headline}</a></h2>
+        <blockquote lang="ta"><p>{today.tamil_lines[0]}</p><p>{today.tamil_lines[1]}</p></blockquote>
+        <p class="today-card__practice"><b>One practice</b>{today.one_practice}</p>
+      </article>
+    ) : (
+      <figure class="home-hero__art">
+        <img class="illo" src="/illustrations/lamp.svg" alt="" width="480" height="320" />
+        <figcaption>A small lamp, lit each morning.</figcaption>
+      </figure>
+    )}
   </section>
 
   {latest.length > 0 && (
     <section>
-      <div class="section-head"><h2>Recently in {SITE.library}</h2>{releasedCount > latest.length && <a class="link-arrow" href="/archive/">All episodes</a>}</div>
+      <div class="section-head"><h2>Recently in {SITE.library}</h2><a class="link-arrow" href="/archive/">All episodes</a></div>
       <EpisodeList episodes={latest} />
     </section>
   )}
@@ -112,7 +115,7 @@ const honest = [
         <li class="collection" style={`--accent:${c.accent}`}>
           <h3><span class="dot" aria-hidden="true"></span><a href={`/${c.slug}/`}>{c.name}</a></h3>
           <p>{c.source}</p>
-          <span class={`status ${c.live || piecesOf(c.slug).length ? 'status--live' : 'status--soon'}`}>{c.live ? (launched ? 'Daily' : 'From 1 Jan 2027') : (piecesOf(c.slug).length ? 'Weekly' : 'In preparation')}</span>
+          <span class={`status ${c.live || piecesOf(c.slug).length ? 'status--live' : 'status--soon'}`}>{c.live ? 'Daily' : (piecesOf(c.slug).length ? 'Weekly' : 'In preparation')}</span>
         </li>
       ))}
     </ul>
@@ -125,29 +128,11 @@ const honest = [
     </ul>
   </section>
 
-  <section class="subscribe-note">
-    <img class="illo" src="/illustrations/sunrise.svg" alt="" width="480" height="320" loading="lazy" />
-    <div>
-      <h2>Start on the first morning</h2>
-      <p>{launched ? 'Get each Daily Effect and the Sunday letter. Free, no ads, leave any time.' : `Subscribe now and the first Daily Effect reaches you on ${SITE.launchLabel}. Free, no ads, leave any time.`}</p>
-    </div>
-    <div class="cta-row">
-      {substack && <a class="btn" href={substack} rel="noopener">Subscribe on Substack</a>}
-      <a class="btn btn--ghost" href="/subscribe/">Other ways</a>
-    </div>
-  </section>
+  <DailyReturn heading="Make it part of your morning" />
 </Base>
 
 <script is:inline>
   (function () {
-    var el = document.querySelector('.launch-line');
-    if (el) {
-      var t = Date.parse(el.dataset.launch);
-      var d = Math.ceil((t - Date.now()) / 86400000);
-      var s = el.querySelector('.days-left');
-      if (s && d > 1) s.textContent = ', ' + d + ' days from now';
-      else if (s && d === 1) s.textContent = ', tomorrow';
-    }
     var today = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Kolkata' });
     var li = document.querySelector('.week-list [data-day="' + today + '"]');
     if (li) li.classList.add('is-today');
